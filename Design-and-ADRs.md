@@ -1,3 +1,10 @@
-- `DESIGN.md`: domain semantics and edge cases (milestone M2).
+- [DESIGN.md](https://github.com/Karthik-beta/workclock/blob/main/DESIGN.md): domain semantics and an example for every edge case.
 - [Architecture decision records](https://github.com/Karthik-beta/workclock/tree/main/docs/adr)
   - [0000. Record architecture decisions](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0000-record-architecture-decisions.md)
+  - [0001. Minimum supported Rust version](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0001-minimum-supported-rust-version.md)
+  - [0002. Pin GitHub Actions by commit SHA](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0002-pin-github-actions-by-commit-sha.md)
+  - [0003. Python package layout](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0003-python-package-layout.md)
+  - [0004. jiff for dates, times and time zones](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0004-jiff-for-dates-times-and-zones.md)
+  - [0005. abi3 wheels for Python](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0005-abi3-wheels-for-python.md)
+  - [0006. WebAssembly via wasm-bindgen over napi-rs](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0006-wasm-bindgen-over-napi-rs.md)
+  - [0007. businesstimedelta compatibility strategy](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0007-businesstimedelta-compatibility-strategy.md)
