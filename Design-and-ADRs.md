@@ -1,0 +1,3 @@
+- `DESIGN.md`: domain semantics and edge cases (milestone M2).
+- [Architecture decision records](https://github.com/Karthik-beta/workclock/tree/main/docs/adr)
+  - [0000. Record architecture decisions](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0000-record-architecture-decisions.md)
