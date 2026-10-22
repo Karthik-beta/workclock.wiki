@@ -1,0 +1,1 @@
+Benchmarks compare workclock (Rust, Python and WASM) with businesstimedelta 1.0.1 on a single short call, a one-year range with holidays, and a batch of one million pairs. Only measured numbers, with the median, p95 and machine details, are published here (milestone M7).
