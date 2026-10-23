@@ -13,6 +13,8 @@ A rule produces blocks of time. It is either *available* (working time) or *time
 
 - `between(a, b)` is the working time in `[a, b)`. It is negative when `b` is before `a`.
 - `add(t, d)` is the earliest instant with exactly `d` working time after `t`; `sub` is its mirror image. Adding zero returns `t` unchanged.
+- `next_period(t)` is the stretch of working time that contains `t`, or the first one after it, starting at `t` if `t` is inside it; `previous_period` is its mirror image.
+- The batch methods (`between_many`, `add_many`, `sub_many` in Python; `betweenMany`, `addMany`, `subMany` in JavaScript) apply an operation to many inputs in one call, which saves the per-call cost of crossing into Rust.
 
 ## Time zones and DST
 
