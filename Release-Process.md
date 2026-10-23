@@ -2,12 +2,16 @@ Releases are cut by pushing a `vX.Y.Z` tag. The
 [release workflow](https://github.com/Karthik-beta/workclock/blob/main/.github/workflows/release.yml)
 then:
 
-1. checks that the tag matches the versions in `Cargo.toml` and `js/package.json`;
+1. checks that the tag matches the versions in `Cargo.toml` and `js/package.json`,
+   that the tagged commit is on `main`, and that `CHANGELOG.md` has a
+   `## [X.Y.Z] - date` section;
 2. builds the wheels, the sdist, the npm package and the crate, and checks each one;
 3. publishes the Python packages to TestPyPI, after a manual approval;
 4. installs the release from TestPyPI with uv on Linux, macOS and Windows;
 5. publishes to PyPI, npm and crates.io;
-6. installs the release from PyPI with uv on all three systems.
+6. installs the release from PyPI with uv on all three systems;
+7. creates the GitHub release, with the changelog section as its notes and the
+   packages attached.
 
 Running the workflow by hand from the Actions tab does steps 1–4 only. That is
 the dry run.
@@ -110,5 +114,3 @@ After the first release:
    ```
 
 4. Approve the `testpypi` deployment, and any others that need approval.
-5. Create a GitHub release for the tag, using the changelog section as its
-   notes.
