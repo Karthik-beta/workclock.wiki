@@ -8,3 +8,5 @@
   - [0005. abi3 wheels for Python](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0005-abi3-wheels-for-python.md)
   - [0006. WebAssembly via wasm-bindgen over napi-rs](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0006-wasm-bindgen-over-napi-rs.md)
   - [0007. businesstimedelta compatibility strategy](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0007-businesstimedelta-compatibility-strategy.md)
+  - [0008. Coverage in GitHub Actions](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0008-coverage-in-github-actions.md)
+  - [0009. npm package layout and wasm-pack targets](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0009-npm-package-layout.md)
