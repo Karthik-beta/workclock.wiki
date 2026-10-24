@@ -58,6 +58,8 @@ Newest first. Owner choices were made from the options shown on 2026-10-24: the 
 
 | Date | Decision | Options shown | Chosen | Why |
 |---|---|---|---|---|
+| 2026-10-24 | Markdown page URLs | Next to the page (`/docs/install.md`), copied by `scripts/copy-markdown.mjs`; Fumadocs' `/llms.mdx/docs/<slug>/content.md` | Next to the page | The address an agent would guess, as llmstxt.org suggests. |
+| 2026-10-24 | Agent features | `llms.txt` header; the agent prompt on Install; build checks; the `text/markdown` alternate link; a landing `index.md` | All but the landing `index.md` | See [[Agent Experience]]. The Markdown shapes tabs, callouts, accordions and cards with a remark plugin (Basis: `replaceSource` in `fumadocs-core` 16.17.8). |
 | 2026-10-24 | Docs page list | As planned on [[Docs Site Structure]]; the same without the two added pages | As planned, including Inputs and precision and the `workclock.compat` reference | The page list, URLs and templates there are approved. |
 | 2026-10-24 | Repository files in the docs | Include them; copy the text | Include: `<RepoFile>` around Fumadocs' `<include>`, which drops the file's H1 and points its relative links at GitHub | The changelog, benchmark results and migration lists cannot drift from the repository. |
 | 2026-10-24 | Reference pages | Hand-written tables; generated with fumadocs-typescript and fumadocs-python | Hand-written, checked in review | No new packages and no Python build step in CI. |
