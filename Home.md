@@ -17,3 +17,4 @@ The repository is the source of truth: [README](https://github.com/Karthik-beta/
 - [[Release Process]]
 - [[Contributing]]
 - [[FAQ]]
+- [[Design System]]
