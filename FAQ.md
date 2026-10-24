@@ -14,7 +14,7 @@ On Linux and macOS, the Rust crate and the Python package read the system's IANA
 A naive datetime does not say which instant it means, and guessing is how off-by-an-hour bugs start. `workclock.compat` keeps businesstimedelta's behaviour of treating them as UTC.
 
 **Can a call hang?**
-No. A schedule without working time fails when it is built, and every search gives up after a year, plus one day per holiday date, without working time.
+No. A schedule without working time fails when it is built, and every search gives up after 366 days, plus seven days per holiday date, without working time.
 
 **How fast is it?**
 See [[Benchmarks]].

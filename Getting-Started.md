@@ -2,7 +2,7 @@
 
 | Channel | Install |
 |---|---|
-| Rust | `cargo add workclock` |
+| Rust | `cargo add workclock jiff` |
 | Python (pip) | `pip install workclock` |
 | Python (uv) | `uv add workclock` |
 | JavaScript | `npm i workclock` |

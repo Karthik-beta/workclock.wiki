@@ -9,15 +9,15 @@ England.
 
 ## Results
 
-Medians, measured on 2026-10-23 on an Intel i5-8250U laptop (8 logical cores,
+Medians, measured on 2026-10-24 on an Intel i5-8250U laptop (8 logical cores,
 24 GiB) running Windows 11, with Rust 1.99.1, Python 3.13.16 and Node.js
 26.12.0:
 
 | Case | Rust | JavaScript | Python | `workclock.compat` | businesstimedelta 1.0.1 |
 |---|---|---|---|---|---|
-| single | 2.14 µs | 2.5 µs | 8.2 µs | 55.6 µs | 388 µs |
-| year | 172 µs | 160 µs | 137 µs | 177 µs | 217 ms |
-| batch | 3.22 s | 3.52 s | 3.34 s | 72.2 s | 24.5 min |
+| single | 1.67 µs | 2.2 µs | 8.5 µs | 16.1 µs | 385 µs |
+| year | 152 µs | 137 µs | 163 µs | 160 µs | 134 ms |
+| batch | 3.65 s | 3.04 s | 2.92 s | 16.3 s | 22.5 min |
 
 The batch row uses `betweenMany` on `Float64Array`s in JavaScript and
 `between_many` on NumPy arrays in Python.
@@ -29,4 +29,4 @@ numbers.
 ## Running them
 
 The commands are in [benchmarks/README.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/README.md). One
-round of the businesstimedelta batch takes about 25 minutes.
+round of the businesstimedelta batch takes about 23 minutes.
