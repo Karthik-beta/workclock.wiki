@@ -58,6 +58,10 @@ Newest first. Owner choices were made from the options shown on 2026-10-24: the 
 
 | Date | Decision | Options shown | Chosen | Why |
 |---|---|---|---|---|
+| 2026-10-24 | Docs page list | As planned on [[Docs Site Structure]]; the same without the two added pages | As planned, including Inputs and precision and the `workclock.compat` reference | The page list, URLs and templates there are approved. |
+| 2026-10-24 | Repository files in the docs | Include them; copy the text | Include: `<RepoFile>` around Fumadocs' `<include>`, which drops the file's H1 and points its relative links at GitHub | The changelog, benchmark results and migration lists cannot drift from the repository. |
+| 2026-10-24 | Reference pages | Hand-written tables; generated with fumadocs-typescript and fumadocs-python | Hand-written, checked in review | No new packages and no Python build step in CI. |
+| 2026-10-24 | Header links | Fumadocs links; a site component | A small `NavLink` component | Basis: Fumadocs marks an active header link with `data-active`, which in the sidebar drawer picked up the amber current-page bar; the current section must be ink ([[Components]]). |
 | 2026-10-24 | Landing demo controls | SLA hours 1 to 40; opened day and time; editable working hours; the call it made | All four | Shown as options with previews. Times are `HH:MM` text fields (Basis: `<input type="time">` shows a 12-hour clock in some locales); the opened day is a select, so controls stay outside the drawing. See [[Landing Page]]. |
 | 2026-10-24 | Week strip range | Opened day to due day, 7 to 14 days; always 7 days | Opened to due, 7 to 14 days, a chevron past 14 | Long SLAs still end on the strip. |
 | 2026-10-24 | Benchmarks on the landing page | Numbers read at build time; link only | The `single` medians for Rust, JavaScript, Python and businesstimedelta 1.0.1, read from `benchmarks/RESULTS.md` at build time, with the date and CPU | Evidence on the page, nothing typed by hand; the build fails if the file's format changes. |
