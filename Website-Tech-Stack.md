@@ -211,7 +211,7 @@ What the package offers ([`js/package.json`](https://github.com/Karthik-beta/wor
 | `workclock` in a browser bundle | wasm-pack `bundler` | importing `.wasm` as a module, which the bundler must support |
 | `workclock/web` | wasm-pack `web` | `fetch` after `await init()` |
 
-**Proposed, needs a prototype:** `workclock/web`, imported only on the pages that need it, inside a client component. `init()` is explicit, so the page controls when the 570 KB `.wasm` (local `npm run build:web` on 2026-10-24, uncompressed; it bundles the time zone database) is fetched, and docs pages never load it. The bundler entry would need Turbopack to handle a `.wasm` ES module import, which Next.js does not document.
+`workclock/web`, imported only on the pages that need it, inside a client component. `init()` is explicit, so the page controls when the 570 KB `.wasm` (local `npm run build:web` on 2026-10-24, uncompressed; it bundles the time zone database) is fetched, and docs pages never load it. The bundler entry would need Turbopack to handle a `.wasm` ES module import, which Next.js does not document.
 
 ```ts
 // website/components/use-workclock.ts
@@ -241,11 +241,25 @@ export function useWorkclock() {
 }
 ```
 
-The prototype must answer:
+What the prototype found (2026-10-24, Next.js 16.4.3 with Turbopack, static export):
 
-1. Does `next build` (Turbopack) copy `workclock_bg.wasm` into `out/_next/` when `init()` resolves it with `new URL('workclock_bg.wasm', import.meta.url)` (`js/pkg/web/workclock.js`, line 645)? If not, a `prebuild` script copies `../js/pkg/web/workclock_bg.wasm` to `public/wasm/`, and the hook calls `mod.default({ module_or_path: `${process.env.NEXT_PUBLIC_BASE_PATH}/wasm/workclock_bg.wasm` })`, which the generated `init` supports (line 637).
-2. Does the page pass the [[Accessibility]] checks and render the prerendered strip before the wasm arrives?
-3. Can the static week strips be computed at build time by importing `workclock` (Node.js entry) in a server component? If Turbopack cannot bundle it, try `serverExternalPackages: ['workclock']`; otherwise commit the strip data as JSON with a test that recomputes it.
+1. **In the browser:** `next build` copies `workclock_bg.wasm` to `out/_next/static/media/` and writes its URL with the base path (`/workclock/_next/static/media/workclock_bg.<hash>.wasm`), so `await init()` with no arguments works. No copy step is needed.
+2. **At build time:** importing `workclock` (the Node.js entry) in a server component fails: Turbopack rewrites `__dirname`, so the entry cannot find its `.wasm`, and `serverExternalPackages: ['workclock']` does not apply to a package linked with `file:../js`. `workclock/web` works when given the bytes:
+
+   ```ts
+   import { readFile } from 'node:fs/promises';
+   import path from 'node:path';
+   import init, { Schedule } from 'workclock/web';
+
+   await init({
+     module_or_path: await readFile(
+       path.join(process.cwd(), 'node_modules/workclock/pkg/web/workclock_bg.wasm'),
+     ),
+   });
+   ```
+
+   So the static week strips and the demo's first frame are computed at build time and are in the HTML before the `.wasm` arrives.
+3. **Still to check:** the [[Accessibility]] checks on the landing page, once it exists.
 
 A `Schedule` holds wasm memory: when the inputs change, free the old one (`schedule.free()`, or `using`; the class has `[Symbol.dispose]`).
 
@@ -435,7 +449,6 @@ None of these may be installed until the owner approves. Each has a way to do wi
 
 ## Open items
 
-- **Proposed, needs a prototype:** the `workclock/web` entry and the three questions above.
 - **Proposed:** `scripts/copy-markdown.mjs` ([[Agent Experience]]).
 - The packages in "Proposed, needs approval".
 - Fill in the `<sha>` placeholders for the Pages actions and the lychee action.

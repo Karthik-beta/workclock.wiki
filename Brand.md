@@ -73,7 +73,7 @@ The light dot keeps the amber the owner picked, #D98A00; the site's light `accen
 
 | Lockup | Use | Proportions |
 |---|---|---|
-| Horizontal: mark, then wordmark | Site header, README, social cards | **Proposed:** mark height = 1.25 × the wordmark's cap height; gap = 0.5 × mark height |
+| Horizontal: mark, then wordmark | Site header, README, social cards | Site header: mark 24 px, wordmark 18 px, gap 10 px (owner's choice, 2026-10-24). Elsewhere **Proposed:** mark height = 1.25 × the wordmark's cap height; gap = 0.5 × mark height |
 | Mark only | Square spaces: avatar, social card corner | `mark.svg` or `mark-dark.svg` as they are |
 | Favicon | Browser tab | `favicon.svg` as it is |
 
