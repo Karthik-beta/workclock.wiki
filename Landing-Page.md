@@ -111,7 +111,7 @@ A grid of short statements, each with its link. Each was true of the repository 
 | Every GitHub Action is pinned to a commit SHA. | [ADR 0002](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0002-pin-github-actions-by-commit-sha.md) |
 | MIT licence. Rust 1.85+, CPython 3.9+, Node.js 22+. | [LICENSE](https://github.com/Karthik-beta/workclock/blob/main/LICENSE), [README requirements](https://github.com/Karthik-beta/workclock#requirements) |
 
-Provenance and trusted publishing are visible on npmjs.com and pypi.org only after the first release; until then the section links to the workflow. The site uses RESULTS.md only (the wiki's [[Benchmarks]] page is a day older).
+Provenance and trusted publishing are also visible on the package pages on npmjs.com and pypi.org; the section links to the workflow. The site uses RESULTS.md only (the wiki's [[Benchmarks]] page is a day older).
 
 ## 5. Use cases
 
@@ -145,7 +145,7 @@ Plain text in `text-2` on `bg`, a `rule` line above.
 | Column | Links |
 |---|---|
 | Project | GitHub repository, Changelog, Security (`SECURITY.md`), Contributing |
-| Packages | crates.io, docs.rs, PyPI, npm. Hidden before 0.1.0, because the pages do not exist yet. |
+| Packages | crates.io, docs.rs, PyPI, npm. The packages are published, but the site does not show this column yet. |
 | Docs | Install, Concepts, Migrating, Benchmarks, `llms.txt` |
 
 Bottom line: "workclock is MIT licensed. It ports the tests and API of businesstimedelta by Sebastiaan Boer (MIT)." This matches the README's credit and the NOTICE file.

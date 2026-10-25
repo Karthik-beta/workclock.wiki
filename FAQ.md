@@ -2,13 +2,13 @@
 No. It is an independent project that ports businesstimedelta's tests (MIT, © Sebastiaan Boer) and mirrors its API in `workclock.compat`.
 
 **Do I need a Rust toolchain to install the Python or npm package?**
-No. PyPI ships prebuilt abi3 wheels for Python 3.9 and later, and npm ships WebAssembly.
+Not for npm, which ships WebAssembly, and not for Python on Linux x86_64 and aarch64, macOS x86_64 and arm64 or Windows x64, where PyPI has prebuilt abi3 wheels for CPython 3.9 and later. Other platforms, and free-threaded CPython (which cannot load abi3 wheels), build from the sdist, which needs a Rust toolchain.
 
 **Which versions are supported?**
-Rust 1.85 and later, Python 3.9 and later, and Node.js 22 and later. In browsers, use a bundler (Vite, webpack, Rollup, esbuild) or import `workclock/web` and `await init()`.
+Rust 1.85 and later, CPython 3.9 and later, and Node.js 22 and later. In browsers, use a bundler (Vite, webpack, Rollup, esbuild) or import `workclock/web` and `await init()`.
 
 **Where does the time zone data come from?**
-On Linux and macOS, the Rust crate and the Python package read the system's IANA database. On Windows they use a copy bundled with [jiff](https://github.com/BurntSushi/jiff), and the npm package always bundles it. Results can differ between machines only when their databases disagree about a zone's history or future.
+The Python wheels and the npm package bundle the IANA database. The npm package always uses its copy; the Python wheels use the system database when there is one. The Rust crate reads the system database on Linux and macOS and a copy bundled with [jiff](https://github.com/BurntSushi/jiff) on Windows; on a Linux image without tzdata, install the `tzdata` package, set `TZDIR`, or enable jiff's `tzdb-bundle-always` feature. Results can differ between machines only when their databases disagree about a zone's history or future.
 
 **Why does the typed Python API reject naive datetimes?**
 A naive datetime does not say which instant it means, and guessing is how off-by-an-hour bugs start. `workclock.compat` keeps businesstimedelta's behaviour of treating them as UTC.

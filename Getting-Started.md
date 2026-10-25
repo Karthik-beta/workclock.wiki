@@ -7,6 +7,9 @@
 | Python (uv) | `uv add workclock` |
 | JavaScript | `npm i workclock` |
 
+The Rust API takes and returns [jiff](https://docs.rs/jiff) 0.2 types, so
+Rust code depends on jiff too.
+
 Each quickstart models a support desk in London that works 09:00–17:00 on
 weekdays with a lunch hour and is closed on 25 and 28 December 2026. A ticket
 opened at 16:30 on Christmas Eve with an 8-hour SLA is due at 09:30 on
@@ -19,19 +22,22 @@ use jiff::civil::{date, time};
 use jiff::{SignedDuration, Zoned};
 use workclock::{Break, Holidays, Schedule, Weekdays, WorkDay};
 
-let support = Schedule::builder()
-    .time_zone("Europe/London")
-    .rule(WorkDay::new(time(9, 0, 0, 0), time(17, 0, 0, 0), Weekdays::MON_TO_FRI))
-    .rule(Break::new(time(12, 0, 0, 0), time(13, 0, 0, 0), Weekdays::MON_TO_FRI))
-    .rule(Holidays::new([date(2026, 12, 25), date(2026, 12, 28)]))
-    .build()?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let support = Schedule::builder()
+        .time_zone("Europe/London")
+        .rule(WorkDay::new(time(9, 0, 0, 0), time(17, 0, 0, 0), Weekdays::MON_TO_FRI))
+        .rule(Break::new(time(12, 0, 0, 0), time(13, 0, 0, 0), Weekdays::MON_TO_FRI))
+        .rule(Holidays::new([date(2026, 12, 25), date(2026, 12, 28)]))
+        .build()?;
 
-let opened: Zoned = "2026-12-24T16:30[Europe/London]".parse()?;
-let due = support.add(&opened, SignedDuration::from_hours(8))?;
-assert_eq!(due.to_string(), "2026-12-30T09:30:00Z");
+    let opened: Zoned = "2026-12-24T16:30[Europe/London]".parse()?;
+    let due = support.add(&opened, SignedDuration::from_hours(8))?;
+    assert_eq!(due.to_string(), "2026-12-30T09:30:00Z");
 
-let now: Zoned = "2026-12-29T11:00[Europe/London]".parse()?;
-assert_eq!(support.between(&opened, &now), SignedDuration::from_mins(150));
+    let now: Zoned = "2026-12-29T11:00[Europe/London]".parse()?;
+    assert_eq!(support.between(&opened, &now), SignedDuration::from_mins(150));
+    Ok(())
+}
 ```
 
 ## Python
@@ -58,9 +64,9 @@ support.between(opened, datetime(2026, 12, 29, 11, tzinfo=london))  # 2:30:00
 ```
 
 `between_many`, `add_many` and `sub_many` take lists or NumPy arrays and
-process them in one call. Code written for businesstimedelta runs unchanged
-with `import workclock.compat as businesstimedelta`; see
-[[Migrating from businesstimedelta]].
+process them in one call. Most code written for businesstimedelta runs
+unchanged with `import workclock.compat as businesstimedelta`;
+[[Migrating from businesstimedelta]] lists where it differs.
 
 ## JavaScript
 

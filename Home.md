@@ -1,4 +1,4 @@
-**workclock** is fast, correct business-time arithmetic (working hours, SLAs, shifts) for Rust, Python and JavaScript, and a maintained, drop-in replacement for [businesstimedelta](https://github.com/seppemans/businesstimedelta).
+**workclock** is fast, correct business-time arithmetic (working hours, SLAs, shifts) for Rust, Python and JavaScript, and a maintained replacement for [businesstimedelta](https://github.com/seppemans/businesstimedelta), with a compatibility layer for existing code.
 
 It answers two questions:
 

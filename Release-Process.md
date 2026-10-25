@@ -37,7 +37,8 @@ the rules in the table. Then **Save protection rules**.
 
 ### PyPI and TestPyPI (trusted publishing)
 
-PyPI accepts a *pending* publisher for a project that does not exist yet. On
+Both publishers are set up. To set one up for a project that does not exist
+yet, PyPI accepts a *pending* publisher. On
 https://pypi.org/manage/account/publishing/:
 
 1. Under **Add a new pending publisher**, choose the **GitHub** tab.
@@ -98,8 +99,10 @@ The release job gets a 30-minute publish token from
 ## Cutting a release
 
 1. In a PR, move the `Unreleased` entries in `CHANGELOG.md` under the new
-   version and date, and bump the version in `Cargo.toml` and
-   `js/package.json`. Merge it.
+   version and date, bump the version in `Cargo.toml` and
+   `js/package.json`, refresh `Cargo.lock`, `js/package-lock.json` and
+   `website/package-lock.json`, and update the compare links at the foot of
+   `CHANGELOG.md`. Merge it.
 2. Run the dry run (**Actions** → **Release** → **Run workflow** on `main`),
    approve the `testpypi` deployment and wait for it to pass.
 3. If npm has no trusted publisher yet, or it expired, add it (see above).

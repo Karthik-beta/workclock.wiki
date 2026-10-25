@@ -93,7 +93,7 @@ No lockup file has been exported yet; until one is, the header sets the wordmark
 
 | What | Where |
 |---|---|
-| Logo masters | `mark.svg`, `mark-dark.svg`, `favicon.svg`, held by the owner until `website/` exists |
+| Logo masters | `mark.svg`, `mark-dark.svg`, `favicon.svg`, held by the owner; `website/assets/mark.svg` (social images) and `website/app/icon.svg` (favicon) are in the repository |
 | Logo files in the repository | `website/public/brand/` (**Proposed** path) |
 | Site icons and the site card | `website/app/`, with the Next.js metadata file names below |
 | Canva | Folder "workclock brand": "Workclock logo concepts" (3 pages, the concepts shown) and "workclock logo system" (4 pages: light and dark lockups, mark, favicon at 32 px) |

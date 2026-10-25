@@ -1,4 +1,4 @@
-Migration is one line:
+Most code migrates with one line:
 
 ```python
 import workclock.compat as businesstimedelta

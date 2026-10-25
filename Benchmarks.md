@@ -1,7 +1,7 @@
 Benchmarks compare workclock (Rust, Python and JavaScript) with
 businesstimedelta 1.0.1 on three cases, all with one schedule: Europe/London,
 Monday to Friday 09:00–17:00, a 12:00–13:00 break and the bank holidays of
-England.
+England in 2026 and 2027.
 
 - **single:** `between` across 5½ hours on one Tuesday.
 - **year:** `between` from 2026-01-01 to 2027-01-01.
@@ -29,4 +29,4 @@ numbers.
 ## Running them
 
 The commands are in [benchmarks/README.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/README.md). One
-round of the businesstimedelta batch takes about 23 minutes.
+round of the businesstimedelta batch takes about half an hour.

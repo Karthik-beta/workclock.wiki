@@ -50,11 +50,11 @@ All URLs start with `https://karthik-beta.github.io/workclock`. Sections in side
 
 | Page | URL | Content today | Status |
 |---|---|---|---|
-| Support SLAs | `/docs/guides/support-slas/` | The README scenario and the three `sla` examples. Missing: "how much of the SLA has elapsed" with `between`, as a task. | Partial |
-| Payroll and overtime | `/docs/guides/payroll-and-overtime/` | One line in README "Use cases". Missing: a worked example with `between` over a shift. | Gap |
-| Overnight shifts | `/docs/guides/overnight-shifts/` | DESIGN.md "WorkDay" overnight examples (O); README "Correct" | Partial |
-| Delivery ETAs | `/docs/guides/delivery-etas/` | One line in README "Use cases". Missing: a worked example with `add` over operating hours. | Gap |
-| Batch operations | `/docs/guides/batch-operations/` | README (Python batch methods), `js/README.md` (`betweenMany`, `Float64Array`), [[Concepts]], the benchmarks' "batch" case. Missing: all three languages on one page, and when batching pays off. | Partial |
+| Support SLAs | `/docs/guides/support-slas/` | The README scenario and the three `sla` examples | Exists |
+| Payroll and overtime | `/docs/guides/payroll-and-overtime/` | README "Use cases"; a worked example with `between` over a shift | Exists |
+| Overnight shifts | `/docs/guides/overnight-shifts/` | DESIGN.md "WorkDay" overnight examples (O); README "Correct" | Exists |
+| Delivery ETAs | `/docs/guides/delivery-etas/` | README "Use cases"; a worked example with `add` over operating hours | Exists |
+| Batch operations | `/docs/guides/batch-operations/` | README (Python batch methods), `js/README.md` (`betweenMany`, `Float64Array`), [[Concepts]], the benchmarks' "batch" case | Exists |
 | Migrating from businesstimedelta | `/docs/guides/migrating-from-businesstimedelta/` | [MIGRATING.md](https://github.com/Karthik-beta/workclock/blob/main/MIGRATING.md); DESIGN.md "Compatibility layer" (C); [[Migrating from businesstimedelta]] | Exists |
 
 Guides use only operations workclock has. DESIGN.md "Scope" lists what 0.1.0 does not do (business days or weeks as units, per-date overrides of working hours); a guide that needs either is not written.
@@ -63,20 +63,20 @@ Guides use only operations workclock has. DESIGN.md "Scope" lists what 0.1.0 doe
 
 | Page | URL | Content today | Status |
 |---|---|---|---|
-| Rust | external link to `https://docs.rs/workclock` | rustdoc, built by docs.rs on publish. Hidden until 0.1.0, when it stops returning 404. | After release |
-| Python | `/docs/reference/python/` | Docstrings in `python/workclock/_schedule.py`, `_errors.py`, `_arrays.py` | Gap |
-| Python: `workclock.compat` | `/docs/reference/python-compat/` | Docstrings in `python/workclock/compat.py`; MIGRATING.md | Gap. **Proposed** addition, so the compat API has its own reference. |
-| JavaScript | `/docs/reference/javascript/` | TSDoc in the generated `js/pkg/web/workclock.d.ts` and `js/errors.d.ts`; `js/README.md` | Gap |
+| Rust | external link to `https://docs.rs/workclock` | rustdoc, built by docs.rs on publish | Published with 0.1.0; not linked from the site yet |
+| Python | `/docs/reference/python/` | Docstrings in `python/workclock/_schedule.py`, `_errors.py`, `_arrays.py` | Exists |
+| Python: `workclock.compat` | `/docs/reference/python-compat/` | Docstrings in `python/workclock/compat.py`; MIGRATING.md | Exists |
+| JavaScript | `/docs/reference/javascript/` | TSDoc in the generated `js/pkg/web/workclock.d.ts` and `js/errors.d.ts`; `js/README.md` | Exists |
 
-Hand-written with `TypeTable`, or generated with fumadocs-python or fumadocs-typescript: an open package decision on [[Website Tech Stack]].
+Hand-written, with Markdown tables for parameters (decision log on [[Design System]]).
 
 ### More
 
 | Page | URL | Content today | Status |
 |---|---|---|---|
-| Playground | `/playground/` (outside `/docs/`, full width) | The interactive week strip with every input, plus the three-language code for the current inputs | Gap |
+| Playground | `/playground/` (outside `/docs/`, full width) | The interactive week strip with every input, plus the three-language code for the current inputs | Exists |
 | Benchmarks | `/docs/benchmarks/` | [benchmarks/RESULTS.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/RESULTS.md), [benchmarks/README.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/README.md); DESIGN.md "Performance" | Exists |
-| Changelog | `/docs/changelog/` | [CHANGELOG.md](https://github.com/Karthik-beta/workclock/blob/main/CHANGELOG.md) ("Unreleased" only so far) | Exists |
+| Changelog | `/docs/changelog/` | [CHANGELOG.md](https://github.com/Karthik-beta/workclock/blob/main/CHANGELOG.md) | Exists |
 | FAQ | `/docs/faq/` | [[FAQ]] | Exists |
 
 ### The content folder
@@ -208,18 +208,6 @@ Check facts against the repository before moving a page; the repository wins.
 - "If a link on this site brought you here, report it." linking to the "Docs problem" issue form ([[Components]], Feedback link).
 - No illustration, no joke.
 
-After the first deploy, check that a missing path under `/workclock/` shows it, styled.
-
-## Before launch
-
-| Gap | Section |
-|---|---|
-| Payroll and overtime, Delivery ETAs: worked examples | Guides |
-| The missing parts of Support SLAs, Overnight shifts, Batch operations | Guides |
-| Python, Python compat and JavaScript reference pages | Reference |
-| Playground page | More |
-
 ## Open items
 
-- **Proposed:** the page list, URLs and templates on this page, including the two added pages (Inputs and precision, the `workclock.compat` reference); owner to approve.
-- **Proposed:** including repository files with `<include>`.
+- Link the Rust reference on docs.rs from the site, now that 0.1.0 is published.
