@@ -57,13 +57,13 @@ All URLs start with `https://karthik-beta.github.io/workclock`. Sections in side
 | Batch operations | `/docs/guides/batch-operations/` | README (Python batch methods), `js/README.md` (`betweenMany`, `Float64Array`), [[Concepts]], the benchmarks' "batch" case | Exists |
 | Migrating from businesstimedelta | `/docs/guides/migrating-from-businesstimedelta/` | [MIGRATING.md](https://github.com/Karthik-beta/workclock/blob/main/MIGRATING.md); DESIGN.md "Compatibility layer" (C); [[Migrating from businesstimedelta]] | Exists |
 
-Guides use only operations workclock has. DESIGN.md "Scope" lists what 0.1.0 does not do (business days or weeks as units, per-date overrides of working hours); a guide that needs either is not written.
+Guides use only operations workclock has. DESIGN.md "Scope" lists what 0.1.1 does not do (business days or weeks as units, per-date overrides of working hours); a guide that needs either is not written.
 
 ### Reference
 
 | Page | URL | Content today | Status |
 |---|---|---|---|
-| Rust | external link to `https://docs.rs/workclock` | rustdoc, built by docs.rs on publish | Published with 0.1.0; not linked from the site yet |
+| Rust | external link to `https://docs.rs/workclock` | rustdoc, built by docs.rs on publish | Exists, first in the Reference section |
 | Python | `/docs/reference/python/` | Docstrings in `python/workclock/_schedule.py`, `_errors.py`, `_arrays.py` | Exists |
 | Python: `workclock.compat` | `/docs/reference/python-compat/` | Docstrings in `python/workclock/compat.py`; MIGRATING.md | Exists |
 | JavaScript | `/docs/reference/javascript/` | TSDoc in the generated `js/pkg/web/workclock.d.ts` and `js/errors.d.ts`; `js/README.md` | Exists |
@@ -210,4 +210,4 @@ Check facts against the repository before moving a page; the repository wins.
 
 ## Open items
 
-- Link the Rust reference on docs.rs from the site, now that 0.1.0 is published.
+None.

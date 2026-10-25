@@ -145,7 +145,7 @@ Plain text in `text-2` on `bg`, a `rule` line above.
 | Column | Links |
 |---|---|
 | Project | GitHub repository, Changelog, Security (`SECURITY.md`), Contributing |
-| Packages | crates.io, docs.rs, PyPI, npm. The packages are published, but the site does not show this column yet. |
+| Packages | crates.io, docs.rs, PyPI, npm |
 | Docs | Install, Concepts, Migrating, Benchmarks, `llms.txt` |
 
 Bottom line: "workclock is MIT licensed. It ports the tests and API of businesstimedelta by Sebastiaan Boer (MIT)." This matches the README's credit and the NOTICE file.
