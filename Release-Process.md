@@ -8,7 +8,8 @@ then:
 2. builds the wheels, the sdist, the npm package and the crate, and checks each one;
 3. publishes the Python packages to TestPyPI, after a manual approval;
 4. installs the release from TestPyPI with uv on Linux, macOS and Windows;
-5. publishes to PyPI, npm and crates.io;
+5. publishes to PyPI and crates.io, and stages the npm package for your
+   approval;
 6. installs the release from PyPI with uv on all three systems;
 7. creates the GitHub release, with the changelog section as its notes and the
    packages attached.
@@ -51,53 +52,48 @@ https://pypi.org/manage/account/publishing/:
 Repeat on https://test.pypi.org/manage/account/publishing/ (a separate
 account) with the environment name `testpypi`.
 
-### npm
+### npm (trusted publishing)
 
-npm sets trusted publishers per package, so the first release uses a token.
+The release job runs `npm stage publish` with no token. npm checks that the
+upload comes from this repository's `release.yml` in the `npm` environment, adds
+provenance, and holds the version in staging until a maintainer approves it.
 
-1. On npmjs.com, open your avatar menu → **Access Tokens** → **Generate New
-   Token**.
-2. Create a granular access token with:
-   - a short expiry;
-   - **Read and write** permission on packages;
-   - **Bypass two-factor authentication** ticked, if your account requires 2FA
-     for writes.
-3. On GitHub, open **Settings** → **Environments** → `npm` → **Add environment
-   secret**, and save the token as `NPM_TOKEN`.
+On npmjs.com, a new trusted publisher expires if nothing publishes through it
+within two days, so add it on the day of the release, before you push the tag:
 
-After the first release:
+1. Open https://www.npmjs.com/package/workclock and click **Settings**.
+2. Under **Trusted Publisher**, choose **GitHub Actions**.
+3. Fill in:
+   - Organization or user: `Karthik-beta`
+   - Repository: `workclock`
+   - Workflow filename: `release.yml`
+   - Environment name: `npm`
+   - Allowed actions: leave **npm stage publish** on, and leave **npm publish**
+     and **npm dist-tag** off. The release then always waits for your approval.
+4. Save. npm does not check the settings until the first publish.
 
-1. On https://www.npmjs.com/package/workclock, open **Settings** → **Trusted
-   Publisher** → **GitHub Actions**.
-2. Enter owner `Karthik-beta`, repository `workclock`, workflow `release.yml`
-   and environment `npm`.
-3. Delete the token and the `NPM_TOKEN` secret.
+To stop tokens from publishing workclock, open **Settings** → **Publishing
+access**, choose **Require two-factor authentication and disallow tokens** and
+click **Update Package Settings**. Trusted publishers keep working. Then delete the `NPM_TOKEN` secret from the `npm` environment and the
+token itself under your avatar menu → **Access Tokens**.
 
-### crates.io
+### crates.io (trusted publishing)
 
-crates.io also sets trusted publishing per crate, so the first release uses a
-token.
+The release job gets a 30-minute publish token from
+`rust-lang/crates-io-auth-action`, which revokes it when the job ends.
 
-1. Sign in to crates.io with GitHub.
-2. Verify your email under **Account Settings** → **Profile**. crates.io
-   requires it before publishing.
-3. Open **Account Settings** → **API Tokens** → **New Token**, and create a
-   token with:
-   - a short expiry;
-   - the scopes `publish-new` and `publish-update`;
-   - the crate pattern `workclock`.
-4. On GitHub, open **Settings** → **Environments** → `crates-io` → **Add
-   environment secret**, and save the token as `CARGO_REGISTRY_TOKEN`.
-
-After the first release:
-
-1. On https://crates.io/crates/workclock, open **Settings** → **Trusted
-   Publishing**.
-2. Add GitHub with owner `Karthik-beta`, repository `workclock`, workflow
-   `release.yml` and environment `crates-io`.
-3. Change the `crates-io` job to get its token from
-   `rust-lang/crates-io-auth-action`.
-4. Delete the old token and the `CARGO_REGISTRY_TOKEN` secret.
+1. Sign in to https://crates.io and open https://crates.io/crates/workclock/settings.
+2. Under **Trusted Publishing**, click **Add** and choose **GitHub**.
+3. Fill in:
+   - Repository owner: `Karthik-beta`
+   - Repository name: `workclock`
+   - Workflow filename: `release.yml`
+   - Environment: `crates-io`
+4. Save.
+5. Tick **Require trusted publishing for all new versions**. API tokens can then
+   no longer publish workclock.
+6. Delete the `CARGO_REGISTRY_TOKEN` secret from the `crates-io` environment,
+   and revoke the token under **Account Settings** → **API Tokens**.
 
 ## Cutting a release
 
@@ -106,11 +102,22 @@ After the first release:
    `js/package.json`. Merge it.
 2. Run the dry run (**Actions** → **Release** → **Run workflow** on `main`),
    approve the `testpypi` deployment and wait for it to pass.
-3. Tag and push the release:
+3. If npm has no trusted publisher yet, or it expired, add it (see above).
+4. Tag and push the release:
 
    ```sh
    git tag -a vX.Y.Z -m "workclock X.Y.Z"
    git push origin vX.Y.Z
    ```
 
-4. Approve the `testpypi` deployment, and any others that need approval.
+5. Approve the `testpypi` deployment, and any others that need approval.
+6. When the `npm` job has finished, approve the staged version. Either:
+   - on npmjs.com, open the package's **Staged Packages** tab, check the version
+     and file count against the `npm-package` job's output, and click
+     **Approve**; or
+   - from a terminal signed in with `npm login`, run `npm stage list workclock`,
+     then `npm stage approve <stage-id>`.
+
+   Both ask for your two-factor code. Until then the version is not on npm,
+   although the GitHub release already lists it.
+7. Check that `npm view workclock version` prints the new version.
