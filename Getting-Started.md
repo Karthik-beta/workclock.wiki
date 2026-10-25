@@ -1,4 +1,4 @@
-> Nothing is published yet. These commands work from the first release (v0.1.0).
+> **Status:** pre-1.0; the API may still change in a minor release.
 
 | Channel | Install |
 |---|---|

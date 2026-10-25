@@ -25,7 +25,7 @@ It is written by a route handler, `website/app/llms.txt/route.ts`. Fumadocs' `ll
 
 > Fast, correct business-time arithmetic (working hours, SLAs, shifts) for Rust, Python and JavaScript, and a maintained replacement for businesstimedelta, with a compatibility layer for existing code.
 
-Status: in development. No release has been published yet.
+Status: pre-1.0; the API may still change in a minor release.
 
 - Install: `cargo add workclock jiff` (Rust; the API uses jiff 0.2 types), `pip install workclock` or `uv add workclock` (Python), `npm i workclock` (JavaScript and TypeScript).
 - Requires Rust 1.85+, CPython 3.9+, Node.js 22+.
@@ -52,7 +52,7 @@ Status: in development. No release has been published yet.
 - [Changelog](https://raw.githubusercontent.com/Karthik-beta/workclock/main/CHANGELOG.md)
 ```
 
-DESIGN.md and CHANGELOG.md point at `raw.githubusercontent.com` so the agent gets Markdown, not GitHub's HTML. Remove the "Status" line when 0.1.0 is published. The Playground and docs.rs are left out of `llms-full.txt`; docs.rs stays in `llms.txt`.
+DESIGN.md and CHANGELOG.md point at `raw.githubusercontent.com` so the agent gets Markdown, not GitHub's HTML. The "Status" line is the README's. The Playground and docs.rs are left out of `llms-full.txt`; docs.rs stays in `llms.txt`.
 
 ## llms-full.txt
 
