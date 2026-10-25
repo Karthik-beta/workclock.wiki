@@ -223,4 +223,3 @@ After the first deploy, check that a missing path under `/workclock/` shows it, 
 
 - **Proposed:** the page list, URLs and templates on this page, including the two added pages (Inputs and precision, the `workclock.compat` reference); owner to approve.
 - **Proposed:** including repository files with `<include>`.
-- **Proposed:** a client component on the 404 page that shows the requested path and, if it ends in `.md`, suggests the matching page.

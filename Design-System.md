@@ -58,6 +58,12 @@ Newest first. Owner choices were made from the options shown on 2026-10-24: the 
 
 | Date | Decision | Options shown | Chosen | Why |
 |---|---|---|---|---|
+| 2026-10-25 | Per-page share cards | The proposed layout on [[Icons and Illustration]]; the same with the page description under the title | The proposed layout, as rendered | Approved from rendered cards. Drawn with `next/og` from the static Instrument Sans Regular and SemiBold TTFs in `website/assets/fonts/`, taken from the typeface's own repository with its OFL (Basis: `next/og` reads TTF, OTF and WOFF, not WOFF2). |
+| 2026-10-25 | Playground layout | Inputs left with the strip right; inputs above like the landing demo | Inputs left, strip right; code tabs below; stacks on phones | Approved from wireframes. |
+| 2026-10-25 | Playground inputs | Beyond the landing demo's: working days, break, holidays, time zone, each optional | All four | Every input a `Schedule` takes, except per-rule time zones. |
+| 2026-10-25 | 404 page helper | A static page; a script that shows the requested path and suggests the page for a missing `.md` | Static | Nothing on the 404 page needs JavaScript beyond the search button. |
+| 2026-10-25 | Home share image | Re-export from Canva at 1200 × 630; scale the approved 1280 × 640 card | Scaled to 1200 × 600 and centred on 1200 × 630 white | Basis: the card's background is white and its margins stay over 75 px; the Canva free plan has no resizes left. |
+| 2026-10-25 | Reference parameter tables | Fumadocs `TypeTable`; Markdown tables | Markdown tables | Basis: the `.md` version of each page stays a plain table with no conversion code, and the decided "hand-written tables" are met either way. |
 | 2026-10-24 | Markdown page URLs | Next to the page (`/docs/install.md`), copied by `scripts/copy-markdown.mjs`; Fumadocs' `/llms.mdx/docs/<slug>/content.md` | Next to the page | The address an agent would guess, as llmstxt.org suggests. |
 | 2026-10-24 | Agent features | `llms.txt` header; the agent prompt on Install; build checks; the `text/markdown` alternate link; a landing `index.md` | All but the landing `index.md` | See [[Agent Experience]]. The Markdown shapes tabs, callouts, accordions and cards with a remark plugin (Basis: `replaceSource` in `fumadocs-core` 16.17.8). |
 | 2026-10-24 | Docs page list | As planned on [[Docs Site Structure]]; the same without the two added pages | As planned, including Inputs and precision and the `workclock.compat` reference | The page list, URLs and templates there are approved. |

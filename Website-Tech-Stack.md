@@ -451,5 +451,4 @@ None of these may be installed until the owner approves. Each has a way to do wi
 
 - **Proposed:** `scripts/copy-markdown.mjs` ([[Agent Experience]]).
 - The packages in "Proposed, needs approval".
-- Fill in the `<sha>` placeholders for the Pages actions and the lychee action.
 

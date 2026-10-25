@@ -126,5 +126,5 @@ No week strip and no amber on per-page cards except the logo dot.
 
 ## Open items
 
-- **Proposed:** diagram placements; the compact one-row variant of the week strip; both social card layouts (owner to approve from mockups).
+- **Proposed:** diagram placements; the compact one-row variant of the week strip. The per-page card layout is approved (decision log on [[Design System]]); the site card is the approved Canva card.
 - Confirm that Canva offers Instrument Sans before making the site card.
