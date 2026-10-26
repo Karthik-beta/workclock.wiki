@@ -15,7 +15,7 @@ Plain, exact, calm.
 |---|---|
 | `add` returns the earliest instant after `t` with exactly `d` of working time between them. | workclock intelligently figures out when things are due. |
 | A 22:00–06:00 shift counts 8 hours between Monday 22:00 and Tuesday 06:00 (DESIGN.md O1). | Handles tricky overnight shifts with ease. |
-| One `between` call takes a median of 1.67 µs from Rust on the benchmark machine ([RESULTS.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/RESULTS.md)). | Blazing fast. |
+| One `between` call takes a median of 1.2 µs from Rust on the benchmark runner ([RESULTS.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/RESULTS.md)). | Blazing fast. |
 | Not in 0.1.0: converting a duration into business days. | Business-day support coming soon! |
 
 Say what workclock does not do as plainly as what it does. The limits in DESIGN.md's Scope section (no duration-to-business-days, no per-date overrides of working hours) go on the pages where a reader would look for them.
@@ -73,8 +73,8 @@ Readers compare these to their own output, so write them the same way every time
 | Instant | Plus the zone: 09:30 on 30 December 2026, London time | RFC 3339 with an offset, in code font: `2026-12-30T09:30:00Z`, `2026-01-26T09:30:00+05:30` |
 | Weekday | Monday; "Monday to Friday" | Mon; Mon–Fri |
 | Duration | 8 hours, 30 minutes, 2 hours 30 minutes; "an 8-hour SLA" as an adjective | DESIGN.md style: `8h`, `30m`, `-2h` |
-| Measured time | Number, no-break space, unit: 8.5 µs, 2.92 s, 22.5 min | Same, one unit per column |
-| Speed-up | Number and ×: 45×, 820× | Same |
+| Measured time | Number, no-break space, unit: 3.89 µs, 2.11 s, 9.86 min | Same, one unit per column |
+| Speed-up | Number and ×: 43×, 600× | Same |
 | Large numbers | Comma separator: 1,000,000 | Underscores in code: `3_600_000` |
 | Demo due label | Due Wed 30 Dec, 09:30 | |
 | Demo result sentence | Due 09:30 on Wednesday 30 December 2026 (Europe/London) | |
