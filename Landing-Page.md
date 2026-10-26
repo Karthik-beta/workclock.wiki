@@ -104,7 +104,7 @@ A grid of short statements, each with its link. Each was true of the repository 
 | businesstimedelta's own test suite runs against `workclock.compat` in CI. | [`tests/python/upstream`](https://github.com/Karthik-beta/workclock/tree/main/tests/python/upstream) |
 | Each upstream bug it fixes has a test: issues 8, 9, 10 and 12, and overnight shifts. | [`tests/python/upstream_issues`](https://github.com/Karthik-beta/workclock/tree/main/tests/python/upstream_issues) |
 | CI fails if line coverage of the Rust crate drops below 90%. | [`ci.yml`](https://github.com/Karthik-beta/workclock/blob/main/.github/workflows/ci.yml), job `coverage` |
-| Tested on Linux, macOS and Windows; Python 3.9 and 3.15; Node.js 22 and 24; Rust 1.85 checked separately. | `ci.yml`, jobs `test`, `python-test`, `wasm`, `msrv` |
+| Tested on Linux, macOS and Windows; Python 3.9 and 3.15; Node.js 22, 24 and 26; Rust 1.85 checked separately. | `ci.yml`, jobs `test`, `python-test`, `wasm`, `msrv` |
 | Benchmarks compare every binding with businesstimedelta 1.0.1, with medians, p95s, date and machine. | [[Benchmarks]], [RESULTS.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/RESULTS.md) |
 | The npm package is published with provenance, so npm shows which workflow run built it. | [`release.yml`](https://github.com/Karthik-beta/workclock/blob/main/.github/workflows/release.yml), job `npm` |
 | PyPI packages are published from GitHub Actions with trusted publishing, without a stored token. | `release.yml`, job `pypi`; [[Release Process]] |

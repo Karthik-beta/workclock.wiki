@@ -19,7 +19,7 @@ Decided items come from the decision log on [[Design System]]; **Proposed** item
 | [Shiki](https://shiki.style), Fumadocs static search | through Fumadocs | Code highlighted at build time; a search index searched in the browser. |
 | workclock | built from `../js` | The demo and the static week strips ([below](#the-workclock-package)). |
 
-Next.js 16 builds with Turbopack by default ([Next.js 16](https://nextjs.org/blog/next-16)) and needs Node.js 20.9 or later; CI uses Node.js 24, like the release workflow.
+Next.js 16 builds with Turbopack by default ([Next.js 16](https://nextjs.org/blog/next-16)) and needs Node.js 20.9 or later; CI uses Node.js 26, like the release workflow.
 
 ## Folder layout
 
