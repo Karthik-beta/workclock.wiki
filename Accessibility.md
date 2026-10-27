@@ -137,7 +137,7 @@ Both run on the built site in the `website` CI job, which counts toward `ci-ok` 
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const paths = ['/workclock/', '/workclock/docs/'];
+const paths = ['/', '/docs/'];
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(colorScheme, () => {
@@ -156,7 +156,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 ```
 
-The job serves `website/out` under `/workclock/` (the `basePath`) before running the test. Lighthouse CI was considered and not adopted: its accessibility audit runs axe, which this already does.
+The job serves `website/out` at the site root before running the test. Lighthouse CI was considered and not adopted: its accessibility audit runs axe, which this already does.
 
 ## Open items
 

@@ -111,7 +111,7 @@ Rules for every social image:
 | Top left | Horizontal lockup, mark 72 px tall |
 | Middle | "Fast, correct business-time arithmetic for Rust, Python and JavaScript." Instrument Sans 600, 56 px, −0.03em, `text` #0F1729, at most two lines |
 | Bottom | Two week-strip rows of the README scenario (Tue 29 and Wed 30 December), due marker `accent` #C27C00, label "Due Wed 30 Dec, 09:30" in `accent-text` #8F5A00 |
-| Bottom right | `karthik-beta.github.io/workclock`, Instrument Sans 400, 24 px, `text-2` #4A5363 |
+| Bottom right | `workclock.karthik.nz`, Instrument Sans 400, 24 px, `text-2` #4A5363 |
 | Alt text | `opengraph-image.alt.txt` ([[Brand]]) |
 
 **Proposed** per-page card layout, on the same grid:
@@ -120,7 +120,7 @@ Rules for every social image:
 |---|---|
 | Top left | Horizontal lockup, mark 48 px tall |
 | Middle | Section name ("Concepts"), 28 px, `text-2`; page title, Instrument Sans 600, 64 px, −0.03em, `text`, at most two lines |
-| Bottom right | The page path, `karthik-beta.github.io/workclock/docs/…`, 24 px, `text-2` |
+| Bottom right | The page path, `workclock.karthik.nz/docs/…`, 24 px, `text-2` |
 
 No week strip and no amber on per-page cards except the logo dot.
 

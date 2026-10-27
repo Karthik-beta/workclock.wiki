@@ -61,7 +61,7 @@ website/
 ├── content/docs/            the docs pages and meta.json files
 ├── lib/
 │   ├── source.ts            defineDocs + loader()
-│   ├── shared.ts            basePath, site URL, route helpers
+│   ├── shared.ts            site URL, route helpers
 │   └── layout.shared.tsx    header options for both layouts
 ├── scripts/copy-markdown.mjs   Proposed post-build step
 ├── tests/a11y.spec.ts
@@ -76,16 +76,13 @@ The example's `lib/cn.ts` imports the `cn` package, which is not approved; write
 import path from 'node:path';
 import { createMDX } from 'fumadocs-mdx/next';
 
-const basePath = '/workclock';
 const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */
 const config = {
   output: 'export',
-  basePath,
   trailingSlash: true,
   images: { unoptimized: true },
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   reactStrictMode: true,
   // workclock is linked from ../js, outside the project root.
   turbopack: { root: path.join(import.meta.dirname, '..') },
@@ -97,27 +94,17 @@ export default withMDX(config);
 | Setting | Why | Source |
 |---|---|---|
 | `output: 'export'` | Writes the site to `website/out/`. | [Static exports](https://nextjs.org/docs/app/guides/static-exports) |
-| `basePath: '/workclock'` | The site lives at `https://karthik-beta.github.io/workclock/`. `next/link` adds the prefix; `next/image` `src`, `fetch()` and plain `<a>`/`<img>` do not. | [basePath](https://nextjs.org/docs/app/api-reference/config/next-config-js/basePath) |
 | `trailingSlash: true` | Each page becomes `docs/x/index.html`, which GitHub Pages serves at `/docs/x/`. Check that `/docs/x` also reaches the page after the first deploy. | [trailingSlash](https://nextjs.org/docs/app/api-reference/config/next-config-js/trailingSlash) |
 | `images: { unoptimized: true }` | The default image loader needs a server. | [Image: unoptimized](https://nextjs.org/docs/app/api-reference/components/image) |
-| `env.NEXT_PUBLIC_BASE_PATH` | One place for the prefix, for client code that builds URLs: the search index, the copy button, the wasm file. | |
 | `turbopack.root` | Turbopack does not resolve files outside the project root; the `file:../js` link needs the root set to the repository. | [turbopack: root](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack) |
 
 Not available in a static export, so not used: rewrites, redirects, custom headers, `proxy.ts`, Server Actions, ISR, route handlers that read the request ([unsupported features](https://nextjs.org/docs/app/guides/static-exports#unsupported-features)).
 
-### Things the base path breaks
+### Absolute URLs
 
-Fumadocs' helpers add a base path only under Vite: they read `import.meta.env.BASE_URL`, which Next.js does not set (fumadocs-core and fumadocs-ui 16.17.8, `utils/url`, `layouts/shared/page-actions`). Pass full paths:
+The site is served from the root of `https://workclock.karthik.nz/`, so it sets no `basePath`. Links in llms.txt, `.md` files and social cards are absolute (`https://workclock.karthik.nz/...`), built from `siteUrl` in `lib/shared.ts`.
 
-| What | Default | Pass |
-|---|---|---|
-| `useStaticSearch`'s `from` | `/api/search` | `${basePath}/api/search.json` |
-| `MarkdownCopyButton`'s `markdownUrl` | as given | `${basePath}/docs/<slug>.md` |
-| `next/image` `src`, `<img src>` | as given | `${basePath}/brand/mark.svg` |
-| The wasm file, if loaded by URL | next to the module | `${basePath}/wasm/workclock_bg.wasm` |
-| Links in llms.txt, `.md` files, social cards | relative | `https://karthik-beta.github.io/workclock/...` |
-
-Set `metadataBase: new URL('https://karthik-beta.github.io/workclock/')` in `app/layout.tsx` so metadata image URLs are absolute.
+Set `metadataBase: new URL('https://workclock.karthik.nz/')` in `app/layout.tsx` so metadata image URLs are absolute.
 
 ## Provider
 
@@ -169,7 +156,7 @@ import { useStaticSearch } from 'fumadocs-core/search/client';
 
 export default function StaticSearchDialog(props: SharedProps) {
   const search = useStaticSearch({
-    from: `${process.env.NEXT_PUBLIC_BASE_PATH}/api/search.json`,
+    from: '/api/search.json',
   });
   return (
     <SearchDialog {...search} {...props}>
@@ -187,7 +174,7 @@ export default function StaticSearchDialog(props: SharedProps) {
 }
 ```
 
-Without `from`, the dialog fetches `/api/search`, outside `/workclock/`, which returns 404 on GitHub Pages.
+Without `from`, the dialog fetches `/api/search`, which a static export does not write, so it returns 404 on GitHub Pages.
 
 ## Social images
 
@@ -243,7 +230,7 @@ export function useWorkclock() {
 
 What the prototype found (2026-10-24, Next.js 16.4.3 with Turbopack, static export):
 
-1. **In the browser:** `next build` copies `workclock_bg.wasm` to `out/_next/static/media/` and writes its URL with the base path (`/workclock/_next/static/media/workclock_bg.<hash>.wasm`), so `await init()` with no arguments works. No copy step is needed.
+1. **In the browser:** `next build` copies `workclock_bg.wasm` to `out/_next/static/media/` and writes its URL (`/_next/static/media/workclock_bg.<hash>.wasm`), so `await init()` with no arguments works. No copy step is needed.
 2. **At build time:** importing `workclock` (the Node.js entry) in a server component fails: Turbopack rewrites `__dirname`, so the entry cannot find its `.wasm`, and `serverExternalPackages: ['workclock']` does not apply to a package linked with `file:../js`. `workclock/web` works when given the bytes:
 
    ```ts
@@ -269,16 +256,16 @@ A `website` job in `ci.yml`, added to the `needs` list of `ci-ok`, runs on every
 
 1. Install Rust with the wasm target and wasm-pack (the same pinned actions as the deploy below); `npm run build:web` in `js/`.
 2. `npm ci`, `npm run types:check` and `npm run build` in `website/`.
-3. Copy `out/` to `.preview/workclock/` and run `npx playwright install --with-deps chromium` and `npx playwright test`; `playwright.config.ts` serves `.preview` with `python -m http.server` as its `webServer`.
-4. Run the lychee GitHub Action over the built HTML and `.md` files, with `--root-dir` set to `website/.preview` so `/workclock/...` links resolve.
+3. Run `npx playwright install --with-deps chromium` and `npx playwright test`; `playwright.config.ts` serves `out/` at the site root with `scripts/serve-out.mjs` as its `webServer`.
+4. Run the lychee GitHub Action over the built HTML and `.md` files, with `--root-dir` set to `website/out` so root-relative links resolve.
 
 ```yaml
       - uses: lycheeverse/lychee-action@<sha> # <tag>
         with:
           args: >-
             --no-progress
-            --root-dir ${{ github.workspace }}/website/.preview
-            'website/.preview/**/*.html' 'website/.preview/**/*.md'
+            --root-dir ${{ github.workspace }}/website/out
+            'website/out/**/*.html' 'website/out/**/*.md'
           fail: true
 ```
 
@@ -370,8 +357,8 @@ Notes:
 - `concurrency: pages` with `cancel-in-progress: false` lets a running deploy finish, as in Next.js' own template ([nextjs/deploy-github-pages](https://github.com/nextjs/deploy-github-pages)).
 - No `static_site_generator` input on `configure-pages`: it would edit `next.config` in CI.
 - No npm cache, as in the release workflow's `npm-package` job, so a poisoned cache cannot reach a deploy.
-- `upload-pages-artifact` skips dot-files unless `include-hidden-files: true`. Next.js writes assets to `_next/`, which starts with an underscore. GitHub's docs do not say whether an Actions deployment runs Jekyll (which ignores `_` folders); after the first deploy, check that a page loads its CSS from `/workclock/_next/`. If not, add an empty `public/.nojekyll` and `include-hidden-files: true`.
-- After the first deploy, check that a missing URL under `/workclock/` shows `404.html`.
+- `upload-pages-artifact` skips dot-files unless `include-hidden-files: true`. Next.js writes assets to `_next/`, which starts with an underscore. GitHub's docs do not say whether an Actions deployment runs Jekyll (which ignores `_` folders); after the first deploy, check that a page loads its CSS from `/_next/`. If not, add an empty `public/.nojekyll` and `include-hidden-files: true`.
+- After the first deploy, check that a missing URL shows `404.html`.
 
 ## The "Docs problem" issue form
 
@@ -384,19 +371,18 @@ cd js
 npm run build:web        # writes js/pkg/web; needs Rust, wasm32-unknown-unknown and wasm-pack
 cd ../website
 npm ci
-npm run dev              # http://localhost:3000/workclock/
+npm run dev              # http://localhost:3000/
 npm run build            # static site in website/out/
 npm run types:check      # next typegen && tsc --noEmit
 ```
 
-Rebuild `js/` after any change to the Rust code or `js/`. To see the built site under its real path, serve a folder containing `out/` as `workclock/`:
+Rebuild `js/` after any change to the Rust code or `js/`. To see the built site as GitHub Pages serves it:
 
 ```sh
-rm -rf .preview && mkdir .preview && cp -r out .preview/workclock
-python -m http.server 4000 --directory .preview   # http://localhost:4000/workclock/
+npm run serve            # http://localhost:4173/
 ```
 
-`website/.gitignore`: `.preview/`, `.next/`, `out/`, `.source/`, `next-env.d.ts`, `test-results/`, `playwright-report/`.
+`website/.gitignore`: `.next/`, `out/`, `.source/`, `next-env.d.ts`, `test-results/`, `playwright-report/`.
 
 ```json
 {

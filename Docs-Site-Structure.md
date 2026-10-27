@@ -10,18 +10,18 @@ The page list and URLs below are **Proposed** until the owner approves them; the
 
 | Item | Goes to |
 |---|---|
-| Logo | `/workclock/` (landing page) |
-| Docs | `/workclock/docs/` |
-| Migrating | `/workclock/docs/guides/migrating-from-businesstimedelta/` |
-| Playground | `/workclock/playground/` |
-| Benchmarks | `/workclock/docs/benchmarks/` |
+| Logo | `/` (landing page) |
+| Docs | `/docs/` |
+| Migrating | `/docs/guides/migrating-from-businesstimedelta/` |
+| Playground | `/playground/` |
+| Benchmarks | `/docs/benchmarks/` |
 | Search, GitHub, theme toggle | (icons and field, [[Components]]) |
 
 "Migrating" is in the header because businesstimedelta users are a large share of the first readers. Changelog and FAQ are in the sidebar and footer.
 
 ## Sidebar and pages
 
-All URLs start with `https://karthik-beta.github.io/workclock`. Sections in sidebar order:
+All URLs start with `https://workclock.karthik.nz`. Sections in sidebar order:
 
 ### Start
 
@@ -145,11 +145,11 @@ content/docs/
 }
 ```
 
-Each folder's `meta.json` lists its pages in the order of the tables above. Check in the first build that the Playground link gets the `/workclock` prefix and that `...(start)` works on a folder group; if not, use a full path or move the item.
+Each folder's `meta.json` lists its pages in the order of the tables above. Check in the first build that `...(start)` works on a folder group; if not, use a full path or move the item.
 
 ## URL rules
 
-- One site, `https://karthik-beta.github.io/workclock/`: landing page at `/`, docs under `/docs/`, playground at `/playground/`.
+- One site, `https://workclock.karthik.nz/`: landing page at `/`, docs under `/docs/`, playground at `/playground/`.
 - Lowercase plain-English words joined with hyphens: `time-zones-and-dst`, not `tz-dst`.
 - No version, date or language code in a URL; one version of the docs for now.
 - Pages end with `/` (`trailingSlash: true`).

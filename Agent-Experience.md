@@ -14,9 +14,9 @@ An agent fetches one or two URLs, reads them as text and writes code from them. 
 
 ## llms.txt
 
-`llms.txt` follows the [llmstxt.org](https://llmstxt.org/) proposal: a Markdown file with an H1 (the only required part), a blockquote summary, optional paragraphs, then H2 sections listing links with a short note each. A section named "Optional" holds links an agent can skip. The file may sit at any path and covers the pages under it, so `https://karthik-beta.github.io/workclock/llms.txt` covers the whole site.
+`llms.txt` follows the [llmstxt.org](https://llmstxt.org/) proposal: a Markdown file with an H1 (the only required part), a blockquote summary, optional paragraphs, then H2 sections listing links with a short note each. A section named "Optional" holds links an agent can skip. The file may sit at any path and covers the pages under it, so `https://workclock.karthik.nz/llms.txt` covers the whole site.
 
-It is written by a route handler, `website/app/llms.txt/route.ts`. Fumadocs' `llms().index()` writes links as `page.url` (`/docs/install`: no host, no base path, pointing at HTML; `fumadocs-core` 16.17.8, `source/llms.js`), so the route renders its own list with absolute `.md` URLs.
+It is written by a route handler, `website/app/llms.txt/route.ts`. Fumadocs' `llms().index()` writes links as `page.url` (`/docs/install`: no host, pointing at HTML; `fumadocs-core` 16.17.8, `source/llms.js`), so the route renders its own list with absolute `.md` URLs.
 
 **Proposed:** a fixed header before the list, carrying the facts agents most often get wrong:
 
@@ -34,12 +34,12 @@ Status: pre-1.0; the API may still change in a minor release.
 
 ## Docs
 
-- [Install](https://karthik-beta.github.io/workclock/docs/install.md): packages, requirements and time zone data
-- [Quickstart: Rust](https://karthik-beta.github.io/workclock/docs/quickstart/rust.md), [Python](https://karthik-beta.github.io/workclock/docs/quickstart/python.md), [JavaScript](https://karthik-beta.github.io/workclock/docs/quickstart/javascript.md): the same support-desk example
-- [Schedules](https://karthik-beta.github.io/workclock/docs/concepts/schedules.md): rules, working time and how rules combine
-- [Time zones and DST](https://karthik-beta.github.io/workclock/docs/concepts/time-zones-and-dst.md): rule zones, gaps and overlaps
-- [Errors](https://karthik-beta.github.io/workclock/docs/concepts/errors.md): every error class in each language and when it is raised
-- [Migrating from businesstimedelta](https://karthik-beta.github.io/workclock/docs/guides/migrating-from-businesstimedelta.md): `workclock.compat` and every difference
+- [Install](https://workclock.karthik.nz/docs/install.md): packages, requirements and time zone data
+- [Quickstart: Rust](https://workclock.karthik.nz/docs/quickstart/rust.md), [Python](https://workclock.karthik.nz/docs/quickstart/python.md), [JavaScript](https://workclock.karthik.nz/docs/quickstart/javascript.md): the same support-desk example
+- [Schedules](https://workclock.karthik.nz/docs/concepts/schedules.md): rules, working time and how rules combine
+- [Time zones and DST](https://workclock.karthik.nz/docs/concepts/time-zones-and-dst.md): rule zones, gaps and overlaps
+- [Errors](https://workclock.karthik.nz/docs/concepts/errors.md): every error class in each language and when it is raised
+- [Migrating from businesstimedelta](https://workclock.karthik.nz/docs/guides/migrating-from-businesstimedelta.md): `workclock.compat` and every difference
 
 ## Reference
 
@@ -48,7 +48,7 @@ Status: pre-1.0; the API may still change in a minor release.
 
 ## Optional
 
-- [Benchmarks](https://karthik-beta.github.io/workclock/docs/benchmarks.md): medians and p95s against businesstimedelta 1.0.1
+- [Benchmarks](https://workclock.karthik.nz/docs/benchmarks.md): medians and p95s against businesstimedelta 1.0.1
 - [Changelog](https://raw.githubusercontent.com/Karthik-beta/workclock/main/CHANGELOG.md)
 ```
 
@@ -62,8 +62,8 @@ Every docs page's Markdown in sidebar order, from `llms().full()` in `website/ap
 
 | Page | Markdown |
 |---|---|
-| `https://karthik-beta.github.io/workclock/docs/install/` | `https://karthik-beta.github.io/workclock/docs/install.md` |
-| `https://karthik-beta.github.io/workclock/docs/` | `https://karthik-beta.github.io/workclock/docs.md` |
+| `https://workclock.karthik.nz/docs/install/` | `https://workclock.karthik.nz/docs/install.md` |
+| `https://workclock.karthik.nz/docs/` | `https://workclock.karthik.nz/docs.md` |
 
 The rule: the page URL without its trailing slash, plus `.md`, as llmstxt.org suggests. With `trailingSlash: true` a page is `docs/install/index.html`, so `docs/install.md` sits beside its folder without a clash.
 
@@ -72,7 +72,7 @@ How it is built under a static export:
 - Fumadocs serves `/docs/<slug>.md` through a Next.js rewrite to its Markdown route. A static export supports no rewrites, redirects or headers ([Next.js: unsupported features](https://nextjs.org/docs/app/guides/static-exports#unsupported-features)), and GitHub Pages has none of its own.
 - Instead, a `GET` route handler with `export const dynamic = 'force-static'` runs at build time and its response is written as a file ([Next.js: route handlers](https://nextjs.org/docs/app/guides/static-exports#route-handlers)). `website/app/llms.mdx/docs/[[...slug]]/route.ts`, with `generateStaticParams`, writes `out/llms.mdx/docs/<slug>/content.md` for each page, from `page.data.getText('processed')` (needs `includeProcessedMarkdown: true`). Fumadocs' static example does the same ([`examples/next-static/app`](https://github.com/fuma-nama/fumadocs/tree/dev/examples/next-static/app)).
 - **Proposed:** `website/scripts/copy-markdown.mjs`, using only Node's `fs`, runs after `next build` and copies each `content.md` to `out/docs/<slug>.md`. The alternative is to publish the longer `/llms.mdx/docs/<slug>/content.md` URLs as they are, with no script. The owner chooses; every `.md` URL on this site assumes the first.
-- The Pages deploy uploads `out/` as an artifact ([[Website Tech Stack]]), so `.md` files are served as they are. After the first deploy, check that `curl -I https://karthik-beta.github.io/workclock/docs/install.md` returns `200` with a text content type.
+- The Pages deploy uploads `out/` as an artifact ([[Website Tech Stack]]), so `.md` files are served as they are. After the first deploy, check that `curl -I https://workclock.karthik.nz/docs/install.md` returns `200` with a text content type.
 - **Proposed:** each page's `<head>` names its Markdown version: `alternates: { types: { 'text/markdown': '<absolute .md URL>' } }` in `generateMetadata`.
 
 What a Markdown version contains:
@@ -80,10 +80,10 @@ What a Markdown version contains:
 - The title as an H1, then the page's first paragraph.
 - Code tabs as one fenced block per language, each under a label naming the language ("Rust", "Python", "JavaScript"). Unlabelled blocks are a bug.
 - Callouts as blockquotes starting with their kind: `> **Note:**`, `> **Warning:**`.
-- Absolute links (`https://karthik-beta.github.io/workclock/...`), because the file is read outside the site.
+- Absolute links (`https://workclock.karthik.nz/...`), because the file is read outside the site.
 - The text equivalents of interactive content, which every page already has.
 
-**Proposed:** a landing page Markdown version at `https://karthik-beta.github.io/workclock/index.md`, from the same data as sections 2 to 6 of [[Landing Page]].
+**Proposed:** a landing page Markdown version at `https://workclock.karthik.nz/index.md`, from the same data as sections 2 to 6 of [[Landing Page]].
 
 ## Page actions
 
@@ -92,7 +92,7 @@ Under every docs page's description: **Copy page**, and an **Open** menu with **
 The prompt passed to Claude and ChatGPT, with the page URL filled in:
 
 ```text
-Read https://karthik-beta.github.io/workclock/docs/install.md, a page of the workclock documentation, so I can ask you questions about it. For anything it does not cover, use https://karthik-beta.github.io/workclock/llms.txt.
+Read https://workclock.karthik.nz/docs/install.md, a page of the workclock documentation, so I can ask you questions about it. For anything it does not cover, use https://workclock.karthik.nz/llms.txt.
 ```
 
 Link formats, as `fumadocs-ui` 16.17.8 builds them (`layouts/shared/page-actions.js`):
@@ -141,7 +141,7 @@ Existing businesstimedelta code: replace its import with "import workclock.compa
 
 Check your code with this example before using it: a support desk in Europe/London works 09:00 to 17:00, Monday to Friday, with a break from 12:00 to 13:00, and is closed on 2026-12-25 and 2026-12-28. Adding 8 working hours to 2026-12-24 16:30 London time gives 2026-12-30 09:30 London time.
 
-Full documentation for agents: https://karthik-beta.github.io/workclock/llms-full.txt
+Full documentation for agents: https://workclock.karthik.nz/llms-full.txt
 ```
 
 Every statement comes from the README, DESIGN.md or the package's type definitions; when one changes, the prompt changes in the same PR. Before 0.1.0 the block starts with "workclock is not published yet; these install commands work from version 0.1.0."
@@ -170,7 +170,7 @@ The goal: an agent given **only** `llms.txt` and the pages it links writes code 
 **Proposed:** a manual check by the owner before each release and after large docs changes.
 
 1. Start a fresh coding-agent session with web access to the docs site only: no web search, no repository, no other files.
-2. Give it `https://karthik-beta.github.io/workclock/llms.txt` and one task below, in the language the task names.
+2. Give it `https://workclock.karthik.nz/llms.txt` and one task below, in the language the task names.
 3. Run its code as written in an empty project with workclock installed.
 4. Pass if it runs and prints the expected answer. Note which page the agent read.
 5. Record the date, docs commit, agent, and pass or fail per task in an issue labelled `type:docs`.

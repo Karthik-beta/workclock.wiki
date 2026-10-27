@@ -17,7 +17,7 @@ Fumadocs UI colours its components through `--color-fd-*` variables, mapped once
 
 **Source.** Fumadocs UI. `baseOptions()` in `lib/layout.shared.tsx` is passed to both the Notebook `DocsLayout` (with `nav: { mode: 'top' }`) and `HomeLayout`: `nav.title` (the logo lockup), `links` and `githubUrl` ([Fumadocs: navbar](https://fumadocs.dev/docs/ui/layouts/nav), [links](https://fumadocs.dev/docs/ui/layouts/links)).
 
-**Anatomy.** Logo lockup linking to `/workclock/`; search trigger; nav links ([[Docs Site Structure]] has the list); GitHub link; theme toggle.
+**Anatomy.** Logo lockup linking to `/`; search trigger; nav links ([[Docs Site Structure]] has the list); GitHub link; theme toggle.
 
 **Tokens.** Height 64 px, sticky; background `bg`; bottom border 1px `rule`; links 14 px weight 500 `text-2`; gutters as on [[Layout and Spacing]].
 
@@ -234,7 +234,7 @@ Under the cargo tab, one line in `text-2`: "The Rust API takes and returns jiff 
 
 **Purpose.** Lets a reader take a page to their own tools ([[Agent Experience]]).
 
-**Source.** Custom, `components/page-actions.tsx`. It reuses Fumadocs' `MarkdownCopyButton` (from `fumadocs-ui/layouts/notebook/page`) with the full `.md` URL including the base path. It does not use Fumadocs' `ViewOptionsPopover`: in 16.17.8 that menu is fixed (GitHub, Markdown, Scira AI, ChatGPT, Claude, Cursor), shows each service's logo, and adds the base path only under Vite (`layouts/shared/page-actions.js`).
+**Source.** Custom, `components/page-actions.tsx`. It reuses Fumadocs' `MarkdownCopyButton` (from `fumadocs-ui/layouts/notebook/page`) with the `.md` URL. It does not use Fumadocs' `ViewOptionsPopover`: in 16.17.8 that menu is fixed (GitHub, Markdown, Scira AI, ChatGPT, Claude, Cursor), shows each service's logo, and adds the base path only under Vite (`layouts/shared/page-actions.js`).
 
 **Anatomy.** Under the page description, left-aligned:
 

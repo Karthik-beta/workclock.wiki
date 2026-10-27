@@ -58,6 +58,7 @@ Newest first. Owner choices were made from the options shown on 2026-10-24: the 
 
 | Date | Decision | Options shown | Chosen | Why |
 |---|---|---|---|---|
+| 2026-10-27 | Hosting | GitHub Pages project URL; custom domain | GitHub Pages at `https://workclock.karthik.nz/`, served from the domain root (no `basePath`) | Replaces the project URL. A custom domain removes the `/workclock` prefix from every path. |
 | 2026-10-25 | Per-page share cards | The proposed layout on [[Icons and Illustration]]; the same with the page description under the title | The proposed layout, as rendered | Approved from rendered cards. Drawn with `next/og` from the static Instrument Sans Regular and SemiBold TTFs in `website/assets/fonts/`, taken from the typeface's own repository with its OFL (Basis: `next/og` reads TTF, OTF and WOFF, not WOFF2). |
 | 2026-10-25 | Playground layout | Inputs left with the strip right; inputs above like the landing demo | Inputs left, strip right; code tabs below; stacks on phones | Approved from wireframes. |
 | 2026-10-25 | Playground inputs | Beyond the landing demo's: working days, break, holidays, time zone, each optional | All four | Every input a `Schedule` takes, except per-rule time zones. |

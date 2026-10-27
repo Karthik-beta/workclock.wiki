@@ -1,4 +1,4 @@
-This page plans the home page, `https://karthik-beta.github.io/workclock/`, section by section: what each section says, which facts it uses and where they come from, and a wireframe. Items marked **Proposed** are not decided; the rest follows the decision log on [[Design System]].
+This page plans the home page, `https://workclock.karthik.nz/`, section by section: what each section says, which facts it uses and where they come from, and a wireframe. Items marked **Proposed** are not decided; the rest follows the decision log on [[Design System]].
 
 The page has one job: in the first screen, show a developer what workclock computes, and further down give them the evidence to trust it. Words follow [[Writing Style]]; colours, type and spacing follow [[Design Tokens]].
 
