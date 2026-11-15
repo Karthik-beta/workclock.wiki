@@ -6,6 +6,7 @@ A rule produces blocks of time. It is either *available* (working time) or *time
 
 - **Work day:** start time, end time, working weekdays and a time zone. If the end is at or before the start, the shift is overnight and ends the next day; equal times mean a 24-hour shift. A shift belongs to the weekday it starts on, and a shift already in progress at the query time counts.
 - **Break:** same shape as a work day, but subtracts time.
+- **Special day:** start time, end time, a set of dates and a time zone. It gives those dates other working hours: it replaces the work-day shifts that start on its dates, and breaks and holidays still apply. Several special days on one date add up. Since 0.2.0.
 - **Holiday:** a set of dates. Each date removes 00:00–24:00 local time, so an overnight shift that crosses into a holiday loses only the part after midnight.
 - **Zones:** every rule has a zone and defaults to the schedule's zone, holidays included.
 

@@ -57,7 +57,7 @@ All URLs start with `https://workclock.karthik.nz`. Sections in sidebar order:
 | Batch operations | `/docs/guides/batch-operations/` | README (Python batch methods), `js/README.md` (`betweenMany`, `Float64Array`), [[Concepts]], the benchmarks' "batch" case | Exists |
 | Migrating from businesstimedelta | `/docs/guides/migrating-from-businesstimedelta/` | [MIGRATING.md](https://github.com/Karthik-beta/workclock/blob/main/MIGRATING.md); DESIGN.md "Compatibility layer" (C); [[Migrating from businesstimedelta]] | Exists |
 
-Guides use only operations workclock has. DESIGN.md "Scope" lists what 0.1.1 does not do (business days or weeks as units, per-date overrides of working hours); a guide that needs either is not written.
+Guides use only operations workclock has. DESIGN.md "Scope" lists what 0.2.0 does not do (business days or weeks as units); a guide that needs it is not written.
 
 ### Reference
 

@@ -28,7 +28,7 @@ It is written by a route handler, `website/app/llms.txt/route.ts`. Fumadocs' `ll
 Status: pre-1.0; the API may still change in a minor release.
 
 - Install: `cargo add workclock jiff` (Rust; the API uses jiff 0.2 types), `pip install workclock` or `uv add workclock` (Python), `npm i workclock` (JavaScript and TypeScript).
-- Requires Rust 1.85+, CPython 3.9+, Node.js 22+.
+- Requires Rust 1.85+, CPython 3.11+, Node.js 22+.
 - Inputs must be timezone-aware: Python `datetime` with `tzinfo`, JavaScript `Date` or ISO 8601 string with an offset, Rust `jiff::Zoned` or `jiff::Timestamp`. Time zones are IANA names such as `Europe/London`.
 - JavaScript durations are milliseconds.
 
@@ -120,7 +120,7 @@ Install:
 - Rust: cargo add workclock jiff (the API takes and returns jiff 0.2 types)
 - Python: pip install workclock, or uv add workclock
 - JavaScript or TypeScript: npm i workclock
-Requirements: Rust 1.85 or later, CPython 3.9 or later, Node.js 22 or later.
+Requirements: Rust 1.85 or later, CPython 3.11 or later, Node.js 22 or later.
 
 How it works:
 - Build one Schedule from rules: WorkDay (working hours on given weekdays), Break (time off on given weekdays) and Holidays (dates removed from 00:00 to the next 00:00).

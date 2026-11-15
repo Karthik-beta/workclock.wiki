@@ -225,7 +225,7 @@ Under the cargo tab, one line in `text-2`: "The Rust API takes and returns jiff 
 | Card | Line |
 |---|---|
 | Rust | Rust 1.85 or later. Takes and returns jiff types. |
-| Python | CPython 3.9 or later. abi3 wheels, no Rust toolchain needed. |
+| Python | CPython 3.11 or later. abi3 wheels, no Rust toolchain needed. |
 | JavaScript | Node.js 22 or later, bundlers and browsers. Types included. |
 
 **Tokens.** Three in a row from 768 px; `surface`; 1px `rule` border, `rule-strong` on hover; radius 8; padding 16 px; title 16 px weight 600; line 14 px `text-2`. No shadow, no lift, no logos.

@@ -40,7 +40,7 @@ npm i workclock
 ```
 
 - One line per language, each with a copy button. The Rust line includes `jiff` because the Rust API takes and returns jiff types. `uv add workclock` is on the Install page.
-- Below, in `text-2`: "Rust 1.85+, Python 3.9+, Node.js 22+. MIT licence.", each item linked to its source (section 4).
+- Below, in `text-2`: "Rust 1.85+, Python 3.11+, Node.js 22+. MIT licence.", each item linked to its source (section 4).
 - Before 0.1.0, the status line sits directly above the commands as a Warning callout.
 - **Proposed:** a text link under the commands, "Coming from businesstimedelta?", that jumps to section 6.
 
@@ -104,12 +104,12 @@ A grid of short statements, each with its link. Each was true of the repository 
 | businesstimedelta's own test suite runs against `workclock.compat` in CI. | [`tests/python/upstream`](https://github.com/Karthik-beta/workclock/tree/main/tests/python/upstream) |
 | Each upstream bug it fixes has a test: issues 8, 9, 10 and 12, and overnight shifts. | [`tests/python/upstream_issues`](https://github.com/Karthik-beta/workclock/tree/main/tests/python/upstream_issues) |
 | CI fails if line coverage of the Rust crate drops below 90%. | [`ci.yml`](https://github.com/Karthik-beta/workclock/blob/main/.github/workflows/ci.yml), job `coverage` |
-| Tested on Linux, macOS and Windows; Python 3.9 and 3.15; Node.js 22, 24 and 26; Rust 1.85 checked separately. | `ci.yml`, jobs `test`, `python-test`, `wasm`, `msrv` |
+| Tested on Linux, macOS and Windows; Python 3.11 and 3.15; Node.js 22, 24 and 26; Rust 1.85 checked separately. | `ci.yml`, jobs `test`, `python-test`, `wasm`, `msrv` |
 | Benchmarks compare every binding with businesstimedelta 1.0.1, with medians, p95s, date and machine. | [[Benchmarks]], [RESULTS.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/RESULTS.md) |
 | The npm package is published with provenance, so npm shows which workflow run built it. | [`release.yml`](https://github.com/Karthik-beta/workclock/blob/main/.github/workflows/release.yml), job `npm` |
 | PyPI packages are published from GitHub Actions with trusted publishing, without a stored token. | `release.yml`, job `pypi`; [[Release Process]] |
 | Every GitHub Action is pinned to a commit SHA. | [ADR 0002](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0002-pin-github-actions-by-commit-sha.md) |
-| MIT licence. Rust 1.85+, CPython 3.9+, Node.js 22+. | [LICENSE](https://github.com/Karthik-beta/workclock/blob/main/LICENSE), [README requirements](https://github.com/Karthik-beta/workclock#requirements) |
+| MIT licence. Rust 1.85+, CPython 3.11+, Node.js 22+. | [LICENSE](https://github.com/Karthik-beta/workclock/blob/main/LICENSE), [README requirements](https://github.com/Karthik-beta/workclock#requirements) |
 
 Provenance and trusted publishing are also visible on the package pages on npmjs.com and pypi.org; the section links to the workflow. The site uses RESULTS.md only (the wiki's [[Benchmarks]] page is a day older).
 
@@ -168,7 +168,7 @@ Desktop, 1200 px container:
 │   │ pip install workclock                                          [⧉]  │    │
 │   │ npm i workclock                                                [⧉]  │    │
 │   └─────────────────────────────────────────────────────────────────────┘    │
-│   Rust 1.85+ · Python 3.9+ · Node.js 22+ · MIT       Migrating? →            │
+│   Rust 1.85+ · Python 3.11+ · Node.js 22+ · MIT      Migrating? →            │
 │                                                                              │
 │ ┌─ demo frame (surface, radius 12) ────────────────────────────────────────┐ │
 │ │ SLA (hours) [−] 8 [+]    Opened [Thu 24 Dec] [16:30]    Europe/London    │ │

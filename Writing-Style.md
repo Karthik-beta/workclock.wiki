@@ -18,7 +18,7 @@ Plain, exact, calm.
 | One `between` call takes a median of 1.2 µs from Rust on the benchmark runner ([RESULTS.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/RESULTS.md)). | Blazing fast. |
 | Not in 0.1.0: converting a duration into business days. | Business-day support coming soon! |
 
-Say what workclock does not do as plainly as what it does. The limits in DESIGN.md's Scope section (no duration-to-business-days, no per-date overrides of working hours) go on the pages where a reader would look for them.
+Say what workclock does not do as plainly as what it does. The limits in DESIGN.md's Scope section (no duration-to-business-days) go on the pages where a reader would look for them.
 
 ### Spelling and case
 
@@ -58,7 +58,7 @@ These match DESIGN.md and the README.
 
 Operation names follow the language: `next_period` in Rust and Python, `nextPeriod` in JavaScript; Rust and Python names in language-neutral text, as DESIGN.md does.
 
-Avoid, because workclock does not do them: "business days" as a unit, "calendar", "working-hours override", "holiday calendar for country X" (workclock takes dates; python-holidays objects are accepted, but no holiday data ships).
+Avoid, because workclock does not do them: "business days" as a unit, "calendar", "holiday calendar for country X" (workclock takes dates; python-holidays objects are accepted, but no holiday data ships).
 
 ## Times, dates, durations and numbers
 
@@ -171,7 +171,7 @@ Many readers reach a page through a coding agent that fetches one page, or its M
 - **Full type names on first mention in each section**: `workclock.Schedule`, `workclock.NoWorkingTimeError`, `jiff::SignedDuration`, `workclock::Weekdays::MON_TO_FRI`.
 - **State the language** before a single-language sample: "In Python:". The Markdown version keeps tab labels, because tabs disappear in plain text.
 - **Units and zones on every value.** An agent cannot guess that a JavaScript duration is in milliseconds.
-- **One fact, one form.** Requirements (Rust 1.85, CPython 3.9, Node.js 22), install commands and error classes are written the same way on every page, so two pages never seem to contradict.
+- **One fact, one form.** Requirements (Rust 1.85, CPython 3.11, Node.js 22), install commands and error classes are written the same way on every page, so two pages never seem to contradict.
 - **Plain Markdown survives.** Anything only in a diagram, hover or interactive component also appears as text.
 - **Version-stamp claims that change**: "In 0.1.0, …". Benchmark figures give the date and machine.
 
