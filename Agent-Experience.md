@@ -18,7 +18,7 @@ An agent fetches one or two URLs, reads them as text and writes code from them. 
 
 It is written by a route handler, `website/app/llms.txt/route.ts`. Fumadocs' `llms().index()` writes links as `page.url` (`/docs/install`: no host, pointing at HTML; `fumadocs-core` 16.17.8, `source/llms.js`), so the route renders its own list with absolute `.md` URLs.
 
-**Proposed:** a fixed header before the list, carrying the facts agents most often get wrong:
+A fixed header before the list (`website/lib/llms.ts`, live) carries the facts agents most often get wrong:
 
 ```markdown
 # workclock
@@ -27,10 +27,11 @@ It is written by a route handler, `website/app/llms.txt/route.ts`. Fumadocs' `ll
 
 Status: pre-1.0; the API may still change in a minor release.
 
-- Install: `cargo add workclock jiff` (Rust; the API uses jiff 0.2 types), `pip install workclock` or `uv add workclock` (Python), `npm i workclock` (JavaScript and TypeScript).
+- Install: `cargo add workclock jiff` (Rust; the API uses jiff 1.x types), `pip install workclock` or `uv add workclock` (Python), `npm i workclock` (JavaScript and TypeScript).
 - Requires Rust 1.85+, CPython 3.11+, Node.js 22+.
-- Inputs must be timezone-aware: Python `datetime` with `tzinfo`, JavaScript `Date` or ISO 8601 string with an offset, Rust `jiff::Zoned` or `jiff::Timestamp`. Time zones are IANA names such as `Europe/London`.
+- Inputs must be timezone-aware: Python `datetime` with `tzinfo`, JavaScript `Date` or ISO 8601 string with an offset, Rust `jiff::ZonedDateTime` or `jiff::Timestamp`. Time zones are IANA names such as `Europe/London`.
 - JavaScript durations are milliseconds.
+- Business-day methods take and return calendar dates, not instants: Rust `jiff::civil::Date`, Python `datetime.date`, JavaScript `YYYY-MM-DD` strings (or `Temporal.PlainDate` as input).
 
 ## Docs
 
@@ -117,7 +118,7 @@ At the end of the Install page, a copyable block titled "Prompt for your coding 
 Add the workclock library to this project to compute working time: working hours, SLAs and shifts, with breaks, holidays and time zones.
 
 Install:
-- Rust: cargo add workclock jiff (the API takes and returns jiff 0.2 types)
+- Rust: cargo add workclock jiff (the API takes and returns jiff 1.x types)
 - Python: pip install workclock, or uv add workclock
 - JavaScript or TypeScript: npm i workclock
 Requirements: Rust 1.85 or later, CPython 3.11 or later, Node.js 22 or later.
@@ -133,7 +134,7 @@ How it works:
 Language rules:
 - Python: from workclock import Schedule, WorkDay, Break, Holidays. Pass datetimes with tzinfo (zoneinfo.ZoneInfo); naive datetimes raise ValueError. Weekdays are integers, 0 is Monday. Durations are timedelta, or add(t, hours=8). For many inputs, use between_many, add_many and sub_many.
 - JavaScript: import { Schedule } from "workclock". new Schedule({ timeZone, rules: [{ type: "workday", start: "09:00", end: "17:00" }, ...] }). Instants are Date objects or ISO 8601 strings with an offset. Durations are numbers of milliseconds. Weekdays are "mon" to "sun". For many inputs, use betweenMany, addMany and subMany. In a browser without a bundler, import init from "workclock/web" and await init() first.
-- Rust: use workclock::{Schedule, WorkDay, Break, Holidays, Weekdays}; build with Schedule::builder().time_zone("...").rule(...).build()?. Instants are jiff::Zoned or jiff::Timestamp; durations are jiff::SignedDuration.
+- Rust: use workclock::{Schedule, WorkDay, Break, Holidays, Weekdays}; build with Schedule::builder().time_zone("...").rule(...).build()?. Instants are jiff::ZonedDateTime or jiff::Timestamp; durations are jiff::SignedDuration.
 
 Errors: a schedule with no working time fails when it is built (NoWorkingTimeError in Python and JavaScript, workclock::Error::NoWorkingTime in Rust). Every search is bounded, so no call hangs. In Python and JavaScript the errors subclass WorkclockError.
 
@@ -191,6 +192,6 @@ A failure is fixed in the docs, never by making the task easier. If a task fails
 
 ## Open items
 
-- **Proposed:** the `llms.txt` header; `copy-markdown.mjs` and the `/docs/<slug>.md` URLs (versus the `llms.mdx` URLs); the `text/markdown` alternate link; the landing `index.md`; the redirect-page mechanism; the agent prompt; the build checks; the agent task check; a local MCP server package.
+- **Proposed:** `copy-markdown.mjs` and the `/docs/<slug>.md` URLs (versus the `llms.mdx` URLs); the `text/markdown` alternate link; the landing `index.md`; the redirect-page mechanism; the agent prompt; the build checks; the agent task check; a local MCP server package.
 - After each build, compare `llms-full.txt`'s size with the guides; if the reference pages dominate, move them to "Optional" in `llms.txt` and out of `llms-full.txt` (**Proposed**).
 - Test both "Open in" link formats before launch.

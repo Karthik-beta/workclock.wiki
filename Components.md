@@ -144,7 +144,7 @@ Check in the first build that each tab stays a labelled fenced block in the page
 | uv | `uv add workclock` |
 | npm | `npm i workclock` |
 
-Under the cargo tab, one line in `text-2`: "The Rust API takes and returns jiff 0.2 types, so Rust code depends on jiff too." Before 0.1.0, a Warning callout above the block: "In development. No release has been published yet."
+Under the cargo tab, one line in `text-2`: "The Rust API takes and returns jiff 1.x types, so Rust code depends on jiff too." Before 0.1.0, a Warning callout above the block: "In development. No release has been published yet."
 
 **States.** Fumadocs' copy button (`Clipboard`, then `Check`). **Proposed:** a polite live region announcing "Copied".
 

@@ -16,9 +16,9 @@ Plain, exact, calm.
 | `add` returns the earliest instant after `t` with exactly `d` of working time between them. | workclock intelligently figures out when things are due. |
 | A 22:00–06:00 shift counts 8 hours between Monday 22:00 and Tuesday 06:00 (DESIGN.md O1). | Handles tricky overnight shifts with ease. |
 | One `between` call takes a median of 1.2 µs from Rust on the benchmark runner ([RESULTS.md](https://github.com/Karthik-beta/workclock/blob/main/benchmarks/RESULTS.md)). | Blazing fast. |
-| Not in 0.1.0: converting a duration into business days. | Business-day support coming soon! |
+| Not in 0.4: converting a duration into business days or weeks. | Business-day support coming soon! |
 
-Say what workclock does not do as plainly as what it does. The limits in DESIGN.md's Scope section (no duration-to-business-days) go on the pages where a reader would look for them.
+Say what workclock does not do as plainly as what it does. The limits in DESIGN.md's Scope section (no conversion of durations into business days) go on the pages where a reader would look for them.
 
 ### Spelling and case
 
@@ -44,7 +44,7 @@ These match DESIGN.md and the README.
 | time off | Breaks and holidays together | Not "downtime" or "exclusions". |
 | shift | One run of a `WorkDay` rule on one date | "Overnight shift" when `end` is at or before `start`; "24-hour shift" when equal. |
 | period | A maximal stretch of working time, `[start, end)` | What `next_period` and `previous_period` return. |
-| instant | An absolute point in time | In a language's sample, its type: `jiff::Zoned` or `jiff::Timestamp`, an aware `datetime`, a `Date`. Not "timestamp" in prose. |
+| instant | An absolute point in time | In a language's sample, its type: `jiff::ZonedDateTime` or `jiff::Timestamp`, an aware `datetime`, a `Date`. Not "timestamp" in prose. |
 | duration | Elapsed real time, possibly negative | Not "interval". |
 | time zone | Two words; "zone" for short; always an IANA name | Identifiers keep their form: `time_zone`, `timeZone`. |
 | DST | Daylight saving time | Spell out once per page. Never "daylight savings". |
@@ -58,7 +58,7 @@ These match DESIGN.md and the README.
 
 Operation names follow the language: `next_period` in Rust and Python, `nextPeriod` in JavaScript; Rust and Python names in language-neutral text, as DESIGN.md does.
 
-Avoid, because workclock does not do them: "business days" as a unit, "calendar", "holiday calendar for country X" (workclock takes dates; python-holidays objects are accepted, but no holiday data ships).
+Avoid, because workclock does not do them: "business days" as a unit of duration (counting and adding business days between dates is fine, from 0.4), "calendar", "holiday calendar for country X" (workclock takes dates; python-holidays objects are accepted, but no holiday data ships).
 
 ## Times, dates, durations and numbers
 
@@ -107,7 +107,7 @@ Every sample on the site obeys these rules. They make the samples trustworthy an
    | JavaScript | `// Date <ISO string>` or `// <number> ms` | `support.add("2026-12-24T16:30:00Z", 8 * 3_600_000); // Date 2026-12-30T09:30:00.000Z` |
 
    The JavaScript form is what [`js/test/readme.test.ts`](https://github.com/Karthik-beta/workclock/blob/main/js/test/readme.test.ts) checks.
-5. **Aware datetimes only.** Python passes `tzinfo` (`zoneinfo.ZoneInfo`); the typed API raises `ValueError` for a naive datetime. JavaScript instants are `Date`s or ISO 8601 strings with an offset. Rust uses `jiff::Zoned` or `jiff::Timestamp`. The only naive datetimes are in `workclock.compat` samples, which say compat treats them as UTC.
+5. **Aware datetimes only.** Python passes `tzinfo` (`zoneinfo.ZoneInfo`); the typed API raises `ValueError` for a naive datetime. JavaScript instants are `Date`s or ISO 8601 strings with an offset. Rust uses `jiff::ZonedDateTime` or `jiff::Timestamp`. The only naive datetimes are in `workclock.compat` samples, which say compat treats them as UTC.
 6. **Durations in each language's unit.** Rust `SignedDuration::from_hours(8)`; Python `hours=8` or `timedelta(hours=8)`; JavaScript milliseconds written as arithmetic, `8 * 3_600_000`, not `28800000`.
 7. **Real names.** `support`, not `foo`, `s` or `my_schedule`. No placeholders like `YOUR_ZONE`.
 8. **Short.** One idea. Over about 25 lines, link the full program in [`crates/workclock/examples`](https://github.com/Karthik-beta/workclock/tree/main/crates/workclock/examples), [`examples/python`](https://github.com/Karthik-beta/workclock/tree/main/examples/python) or [`js/examples`](https://github.com/Karthik-beta/workclock/tree/main/js/examples). Lines of 77 characters or fewer ([[Typography]]).
