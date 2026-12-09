@@ -8,6 +8,7 @@ The cross-language contract is a first-class part of the project: a stable C ABI
 - `status(t)`: open with the time it closes, or closed with the time it opens.
 - The cross-language contract: the C ABI, written up in `spec/contract-v1.md`. The schedule format in `tests/fixtures/README.md` becomes public as spec version 1.
 - A published conformance suite: the shared fixtures flattened into one JSON Lines stream, and a checker that requires byte-identical transcripts across languages.
+- Recurring holiday rules and schedule algebra's combined schedules in the schedule format, so both are part of spec version 1.
 - Differential tests against each drop-in's original test suite, and tests under unusual host time zones.
 
 ## 0.6: languages
@@ -28,4 +29,4 @@ Freeze the API, the C ABI (version 1) and the JSON contract (spec version 1). Th
 
 ## After 1.0
 
-New features in 1.x minor releases: an `Sla` clock, a Polars plugin, recurring holiday rules, `explain` and schedule algebra. R, Swift, Elixir and Dart bindings follow in 1.x releases.
+New features in 1.x minor releases: an `Sla` clock, a Polars plugin, `explain` and the schedule algebra operations. R, Swift, Elixir and Dart bindings follow in 1.x releases.
