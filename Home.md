@@ -5,7 +5,7 @@ It answers two questions:
 - How much working time lies between two datetimes?
 - What datetime do you reach after adding or subtracting N working hours?
 
-> **Status:** pre-1.0; the API may still change in a minor release. Progress is tracked on the [roadmap](https://github.com/users/Karthik-beta/projects/5).
+> **Status:** pre-1.0; the API may still change in a minor release. See the [[Roadmap]]; progress is tracked on the [project board](https://github.com/users/Karthik-beta/projects/5).
 
 The repository is the source of truth: [README](https://github.com/Karthik-beta/workclock#readme), [CONTRIBUTING](https://github.com/Karthik-beta/workclock/blob/main/CONTRIBUTING.md) and the [ADRs](https://github.com/Karthik-beta/workclock/tree/main/docs/adr). This wiki summarises and links to them.
 
