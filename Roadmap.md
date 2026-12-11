@@ -6,7 +6,7 @@ The cross-language contract is a first-class part of the project: a stable C ABI
 
 Planned as the highest-quality release so far. Work is tracked in the [0.5.0 milestone](https://github.com/Karthik-beta/workclock/milestone/11).
 
-Features, each decided in an ADR first (all proposed):
+Features, each decided in an ADR (accepted 2026-12-11):
 
 - Drop-in modules for dayjs-business-time and moment-business-days, and `workclock.compat.business_duration` for Python ([ADR 0019](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0019-drop-in-compatibility-modules.md)).
 - `status(t)`: open with the time it closes, or closed with the time it opens; `next_change` and `previous_change` ([ADR 0023](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0023-status-and-next-change.md)).
