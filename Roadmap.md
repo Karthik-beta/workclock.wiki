@@ -20,7 +20,7 @@ Quality:
 - Differential tests against each drop-in's original test suite, and tests under unusual host time zones and locales.
 - Deeper property, metamorphic and generated cross-binding tests; fuzzing with limits and a CPU-hour log; a mutation-testing baseline.
 
-Release gates, several pulled forward from 1.0: a release candidate on every registry at least a week before 0.5.0; 24 CPU-hours of fuzzing per target on the candidate; no untriaged mutants in new code; `unsafe` only in the FFI crate, under Miri and AddressSanitizer; benchmarks no slower than 0.4.1; a written security review. If the C ABI misses a gate it moves to 0.6, and the gate stays.
+Release gates, several pulled forward from 1.0: a release candidate on every registry at least a week before 0.5.0; 24 CPU-hours of fuzzing per target on the candidate; no untriaged mutants in new code; `unsafe` only in the FFI crate, under Miri and AddressSanitizer; benchmarks no slower than 0.4.1; a written security review; release files with SLSA Build Level 3 provenance, verified on the candidate ([#319](https://github.com/Karthik-beta/workclock/pull/319)), and the candidate published as a prerelease on every channel ([#320](https://github.com/Karthik-beta/workclock/issues/320)). If the C ABI misses a gate it moves to 0.6, and the gate stays.
 
 ## 0.6: languages
 
