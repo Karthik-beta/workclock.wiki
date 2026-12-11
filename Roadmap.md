@@ -4,12 +4,23 @@ The cross-language contract is a first-class part of the project: a stable C ABI
 
 ## 0.5: migration
 
-- Drop-in modules for dayjs-business-time and moment-business-days, and `workclock.compat.business_duration` for Python.
-- `status(t)`: open with the time it closes, or closed with the time it opens.
-- The cross-language contract: the C ABI, written up in `spec/contract-v1.md`. The schedule format in `tests/fixtures/README.md` becomes public as spec version 1.
+Planned as the highest-quality release so far. Work is tracked in the [0.5.0 milestone](https://github.com/Karthik-beta/workclock/milestone/11).
+
+Features, each decided in an ADR first (all proposed):
+
+- Drop-in modules for dayjs-business-time and moment-business-days, and `workclock.compat.business_duration` for Python ([ADR 0019](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0019-drop-in-compatibility-modules.md)).
+- `status(t)`: open with the time it closes, or closed with the time it opens; `next_change` and `previous_change` ([ADR 0023](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0023-status-and-next-change.md)).
+- The cross-language contract: the schedule format in `tests/fixtures/README.md` made public as spec version 1 with a JSON Schema, and a C ABI in a separate `workclock-ffi` crate, written up in `spec/contract-v1.md` ([ADR 0020](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0020-schedule-format-and-c-abi.md)).
+- Recurring holiday rules with observed days ([ADR 0021](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0021-recurring-holiday-rules.md)) and combined schedules ([ADR 0022](https://github.com/Karthik-beta/workclock/blob/main/docs/adr/0022-combined-schedules.md)), both part of spec version 1.
+
+Quality:
+
 - A published conformance suite: the shared fixtures flattened into one JSON Lines stream, and a checker that requires byte-identical transcripts across languages.
-- Recurring holiday rules and schedule algebra's combined schedules in the schedule format, so both are part of spec version 1.
-- Differential tests against each drop-in's original test suite, and tests under unusual host time zones.
+- A corpus of other libraries' DST, overnight and holiday bugs, each with its issue link and workclock's answer.
+- Differential tests against each drop-in's original test suite, and tests under unusual host time zones and locales.
+- Deeper property, metamorphic and generated cross-binding tests; fuzzing with limits and a CPU-hour log; a mutation-testing baseline.
+
+Release gates, several pulled forward from 1.0: a release candidate on every registry at least a week before 0.5.0; 24 CPU-hours of fuzzing per target on the candidate; no untriaged mutants in new code; `unsafe` only in the FFI crate, under Miri and AddressSanitizer; benchmarks no slower than 0.4.1; a written security review. If the C ABI misses a gate it moves to 0.6, and the gate stays.
 
 ## 0.6: languages
 
