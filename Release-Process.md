@@ -3,8 +3,8 @@ Releases are cut by pushing a `vX.Y.Z` tag. The
 then:
 
 1. checks that the tag matches the versions in `Cargo.toml` and `js/package.json`,
-   that the tagged commit is on `main`, and that `CHANGELOG.md` has a
-   `## [X.Y.Z] - date` section;
+   that the tagged commit is on `main`, that `CHANGELOG.md` has a
+   `## [X.Y.Z] - date` section, and that `changelog.d/` has no fragments left;
 2. builds the wheels, the sdist, the npm package and the crate, checks each
    one, and signs their build provenance, all in the reusable
    [build workflow](https://github.com/Karthik-beta/workclock/blob/main/.github/workflows/build.yml)
@@ -104,11 +104,14 @@ The release job gets a 30-minute publish token from
 
 ## Cutting a release
 
-1. In a PR, move the `Unreleased` entries in `CHANGELOG.md` under the new
-   version and date, bump the version in `Cargo.toml` and
-   `js/package.json`, refresh `Cargo.lock`, `js/package-lock.json` and
-   `website/package-lock.json`, and update the compare links at the foot of
-   `CHANGELOG.md`. Merge it.
+1. In a PR, run `python3 .github/scripts/changelog.py release X.Y.Z YYYY-MM-DD`.
+   It moves any entries under `## [Unreleased]` in `CHANGELOG.md`, then every
+   fragment in `changelog.d/`, into a new `## [X.Y.Z] - YYYY-MM-DD` section,
+   updates the compare links at the foot of `CHANGELOG.md` and deletes the
+   fragments (`changelog.py preview` shows the section beforehand). Bump the
+   version in `Cargo.toml` and `js/package.json`, and refresh `Cargo.lock`,
+   `js/package-lock.json` and `website/package-lock.json`. Merge it. The
+   release workflow refuses a tag while `changelog.d/` still has fragments.
 2. Run the dry run (**Actions** → **Release** → **Run workflow** on `main`),
    approve the `testpypi` deployment and wait for it to pass.
 3. If npm has no trusted publisher yet, or it expired, add it (see above).
