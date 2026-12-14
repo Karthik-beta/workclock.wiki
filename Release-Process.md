@@ -19,6 +19,10 @@ then:
    then creates the GitHub release, with the changelog section as its notes and
    the packages, SBOMs and provenance bundle attached.
 
+A `vX.Y.Z-rc.N` tag is a release candidate: npm gets it under the `next`
+dist-tag and the GitHub release is marked as a prerelease, never Latest.
+PyPI and crates.io treat it as a prerelease on their own.
+
 Running the workflow by hand from the Actions tab does steps 1–4 only, and
 signs the provenance, so `gh attestation verify --signer-workflow` can be
 tried on its artifacts. That is the dry run.
